@@ -10,14 +10,14 @@
   <style>
     :root {
       --bg-void: #04070d;
-      --bg-panel: rgba(10, 17, 28, 0.82);
+      --bg-panel: rgba(10, 17, 28, 0.84);
       --cyan: #38e8ff;
       --cyan-soft: rgba(56, 232, 255, 0.16);
-      --cyan-border: rgba(56, 232, 255, 0.32);
+      --cyan-border: rgba(56, 232, 255, 0.34);
       --gold: #d4af37;
       --gold-light: #f3d778;
       --gold-soft: rgba(212, 175, 55, 0.16);
-      --gold-border: rgba(212, 175, 55, 0.36);
+      --gold-border: rgba(212, 175, 55, 0.38);
       --text-main: #f4f7fb;
       --text-muted: #93a4bc;
     }
@@ -32,8 +32,8 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 50% 18%, rgba(56, 232, 255, 0.08), transparent 46%),
-        radial-gradient(circle at 50% 78%, rgba(212, 175, 55, 0.07), transparent 48%),
+        radial-gradient(circle at 50% 18%, rgba(56, 232, 255, 0.09), transparent 48%),
+        radial-gradient(circle at 50% 78%, rgba(212, 175, 55, 0.08), transparent 50%),
         var(--bg-void);
       color: var(--text-main);
       min-height: 100vh;
@@ -42,7 +42,6 @@
       flex-direction: column;
     }
 
-    /* Subtle Tech Grid Background */
     body::before {
       content: "";
       position: fixed;
@@ -55,7 +54,6 @@
       z-index: 0;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -63,10 +61,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(4, 7, 13, 0.85);
+      padding: 14px 24px;
+      background: rgba(4, 7, 13, 0.88);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 232, 255, 0.14);
+      border-bottom: 1px solid rgba(56, 232, 255, 0.15);
     }
 
     .brand {
@@ -76,7 +74,7 @@
     }
 
     .brand-ar {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--gold-light);
       letter-spacing: 0.5px;
@@ -84,7 +82,7 @@
 
     .brand-en {
       font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       letter-spacing: 3px;
       color: var(--cyan);
       opacity: 0.9;
@@ -100,10 +98,10 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--cyan-border);
       color: var(--text-main);
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -141,15 +139,14 @@
       padding: 0 5px;
     }
 
-    /* Main Container */
     main {
       position: relative;
       z-index: 1;
       flex: 1;
       width: 100%;
-      max-width: 980px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 18px 16px 36px;
+      padding: 18px 18px 38px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -194,7 +191,7 @@
     }
 
     .host-label {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--cyan);
       font-weight: 700;
       margin-bottom: 2px;
@@ -209,11 +206,11 @@
       border: 1px solid var(--gold-border);
       padding: 1px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
     }
 
     .host-message {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       line-height: 1.55;
       color: var(--text-main);
     }
@@ -221,12 +218,12 @@
     /* Single Model Showcase */
     .showcase-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
       align-items: stretch;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 860px) {
       .showcase-grid {
         grid-template-columns: 1fr;
       }
@@ -235,20 +232,25 @@
     /* Hologram Stage */
     .holo-stage-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(10, 18, 30, 0.75) 0%, rgba(5, 9, 16, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(10, 18, 30, 0.78) 0%, rgba(5, 9, 16, 0.95) 100%);
       border: 1px solid var(--cyan-border);
       border-radius: 24px;
-      padding: 18px 16px 22px;
+      padding: 18px 16px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      min-height: 450px;
+      min-height: 570px;
       overflow: hidden;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
-    /* View Mode Switcher inside Stage */
+    @media (max-width: 600px) {
+      .holo-stage-card {
+        min-height: 490px;
+      }
+    }
+
     .stage-tabs {
       position: relative;
       z-index: 5;
@@ -256,7 +258,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      background: rgba(4, 8, 15, 0.8);
+      background: rgba(4, 8, 15, 0.84);
       padding: 5px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -267,19 +269,19 @@
       border: none;
       color: var(--text-muted);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.22s ease;
     }
 
     .stage-tab.active {
-      background: linear-gradient(135deg, rgba(56, 232, 255, 0.22), rgba(212, 175, 55, 0.22));
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.24), rgba(212, 175, 55, 0.24));
       color: #fff;
       border: 1px solid var(--cyan-border);
-      box-shadow: 0 0 14px rgba(56, 232, 255, 0.2);
+      box-shadow: 0 0 14px rgba(56, 232, 255, 0.22);
     }
 
     /* Hologram Beam & Floating Product */
@@ -290,23 +292,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 0 28px;
+      padding: 8px 0 16px;
+      overflow: hidden;
     }
 
     .holo-beam {
       position: absolute;
-      bottom: 24px;
-      width: 240px;
-      height: 290px;
-      background: conic-gradient(from 180deg at 50% 100%, transparent 145deg, rgba(56, 232, 255, 0.14) 172deg, rgba(212, 175, 55, 0.12) 188deg, transparent 215deg);
-      filter: blur(10px);
+      bottom: 10px;
+      width: 340px;
+      height: 430px;
+      background: conic-gradient(from 180deg at 50% 100%, transparent 140deg, rgba(56, 232, 255, 0.16) 170deg, rgba(212, 175, 55, 0.14) 190deg, transparent 220deg);
+      filter: blur(12px);
       pointer-events: none;
       z-index: 1;
     }
 
     .holo-scanline {
       position: absolute;
-      inset: 15% 18%;
+      inset: 10% 12%;
       background: repeating-linear-gradient(
         to bottom,
         rgba(56, 232, 255, 0.04) 0px,
@@ -317,33 +320,39 @@
       pointer-events: none;
       z-index: 3;
       border-radius: 50%;
-      opacity: 0.65;
+      opacity: 0.55;
     }
 
     .product-float {
       position: relative;
       z-index: 2;
-      max-height: 315px;
+      height: 455px;
       width: auto;
-      max-width: 85%;
+      max-width: 96%;
       object-fit: contain;
-      filter: drop-shadow(0 12px 22px rgba(56, 232, 255, 0.24)) drop-shadow(0 0 10px rgba(212, 175, 55, 0.16));
+      filter: drop-shadow(0 14px 26px rgba(56, 232, 255, 0.26)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.18));
       animation: hoverHolo 4s ease-in-out infinite;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (max-width: 600px) {
+      .product-float {
+        height: 375px;
+      }
     }
 
     @keyframes hoverHolo {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
+      0%, 100% { transform: scale(1.22) translateY(0px); }
+      50% { transform: scale(1.22) translateY(-8px); }
     }
 
     /* Hologram Base Rings */
     .holo-base {
       position: relative;
       z-index: 2;
-      width: 220px;
-      height: 36px;
-      margin-top: -14px;
+      width: 280px;
+      height: 42px;
+      margin-top: -18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -351,20 +360,20 @@
 
     .ring-outer {
       position: absolute;
-      width: 220px;
-      height: 34px;
+      width: 280px;
+      height: 40px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
-      box-shadow: 0 0 22px rgba(56, 232, 255, 0.55), inset 0 0 14px rgba(56, 232, 255, 0.35);
+      box-shadow: 0 0 24px rgba(56, 232, 255, 0.58), inset 0 0 16px rgba(56, 232, 255, 0.35);
     }
 
     .ring-inner {
       position: absolute;
-      width: 150px;
-      height: 20px;
+      width: 190px;
+      height: 24px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.6);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
     }
 
     /* Special Stage Views: Picture Frame & NFC */
@@ -373,9 +382,10 @@
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 320px;
+      max-width: 360px;
       text-align: center;
       animation: fadeIn 0.3s ease;
+      margin: auto 0;
     }
 
     .special-view.active {
@@ -388,30 +398,32 @@
     }
 
     .picture-frame-box {
-      border: 8px solid #1b1510;
+      border: 9px solid #1b1510;
       outline: 2px solid var(--gold);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(212, 175, 55, 0.18);
       background: radial-gradient(circle at center, #141c28, #070b12);
       border-radius: 10px;
-      padding: 16px 12px 12px;
+      padding: 16px 12px 14px;
       margin: 0 auto;
+      overflow: hidden;
     }
 
     .picture-frame-box img {
-      max-height: 205px;
+      height: 270px;
       width: auto;
       object-fit: contain;
       margin: 0 auto;
       display: block;
+      transform: scale(1.18);
     }
 
     .frame-plaque {
-      margin-top: 10px;
+      margin-top: 12px;
       display: inline-block;
-      padding: 3px 14px;
+      padding: 4px 16px;
       background: linear-gradient(90deg, #8e6f1e, var(--gold-light), #8e6f1e);
       color: #120d05;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 800;
       border-radius: 4px;
       letter-spacing: 0.4px;
@@ -421,14 +433,14 @@
       background: linear-gradient(145deg, rgba(14, 24, 38, 0.95), rgba(7, 12, 20, 0.98));
       border: 1px solid var(--gold-border);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 24px 18px;
       box-shadow: 0 0 28px rgba(56, 232, 255, 0.16);
     }
 
     .sadu-strip {
       height: 18px;
       border-radius: 6px;
-      margin: 12px auto;
+      margin: 14px auto;
       background: repeating-linear-gradient(
         90deg,
         #5e1622 0px,
@@ -444,15 +456,15 @@
     }
 
     .nfc-pulse {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 10px;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       color: var(--cyan);
       box-shadow: 0 0 20px rgba(56, 232, 255, 0.35);
     }
@@ -462,7 +474,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--gold-border);
       border-radius: 24px;
-      padding: 22px 20px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -485,48 +497,47 @@
     }
 
     .product-title {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: #fff;
       margin-top: 8px;
     }
 
     .product-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.6;
+      margin-top: 6px;
+      line-height: 1.65;
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 13px 15px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
     }
 
     .price-value {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--gold-light);
     }
 
     .price-currency {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--gold);
       margin-right: 4px;
     }
 
     .frame-included-badge {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--cyan);
       font-weight: 700;
     }
 
-    /* Specs Badges */
     .specs-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -537,8 +548,8 @@
       background: rgba(56, 232, 255, 0.05);
       border: 1px solid rgba(56, 232, 255, 0.16);
       border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
+      padding: 10px 12px;
+      font-size: 0.83rem;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -553,10 +564,9 @@
       flex-shrink: 0;
     }
 
-    /* Size Selector */
     .size-section label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 8px;
@@ -573,9 +583,9 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       font-family: 'Cinzel', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      padding: 10px 0;
+      padding: 11px 0;
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -592,7 +602,6 @@
       box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
     }
 
-    /* Action Buttons */
     .primary-actions {
       display: flex;
       flex-direction: column;
@@ -607,7 +616,7 @@
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
       color: #0b0d12;
       font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -646,8 +655,8 @@
     /* All Models Grid View */
     .all-models-section {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
 
     .all-models-section.active {
@@ -658,19 +667,21 @@
       background: var(--bg-panel);
       border: 1px solid var(--cyan-border);
       border-radius: 20px;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      overflow: hidden;
     }
 
     .mini-card img {
-      height: 210px;
+      height: 290px;
       width: auto;
       object-fit: contain;
       margin: 0 auto;
-      filter: drop-shadow(0 8px 18px rgba(56, 232, 255, 0.2));
+      transform: scale(1.18);
+      filter: drop-shadow(0 8px 18px rgba(56, 232, 255, 0.22));
     }
 
     /* Cart Drawer */
@@ -747,8 +758,8 @@
     }
 
     .cart-item img {
-      width: 54px;
-      height: 64px;
+      width: 60px;
+      height: 72px;
       object-fit: contain;
     }
 
@@ -796,7 +807,6 @@
       cursor: pointer;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -852,7 +862,7 @@
 
     <!-- Single Model Hologram View -->
     <section class="showcase-grid" id="singleModelView">
-      <!-- Left/Top: Hologram Stage -->
+      <!-- Hologram Stage -->
       <div class="holo-stage-card">
         <div class="stage-tabs">
           <button class="stage-tab active" data-tab="front" onclick="switchStageTab('front')">أمام</button>
@@ -874,7 +884,7 @@
             <img id="framePreviewImg" src="197067.png" alt="تغليف برواز الصورة" />
             <div class="frame-plaque">إصدار مقتنين • عِزوة EZWA</div>
           </div>
-          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;">
+          <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 10px;">
             بدل البوكس التقليدي، يوصلك التيشيرت داخل برواز صورة أنيق يحفظ قيمته.
           </p>
         </div>
@@ -885,7 +895,7 @@
             <div class="nfc-pulse">📡</div>
             <h4 style="color: var(--gold-light); font-size: 1rem;">شريحة NFC في السدو السفلي</h4>
             <div class="sadu-strip"></div>
-            <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;">
+            <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;">
               قرّب جوالك من شريحة الـ NFC المدمجة في حافة السدو السفلية لاستعراض قصة قصر المصمك وتوثيق ملكية قطعتك رقمياً.
             </p>
           </div>
@@ -897,7 +907,7 @@
         </div>
       </div>
 
-      <!-- Right/Bottom: Product Info & Controls -->
+      <!-- Product Info & Controls -->
       <div class="details-card">
         <div>
           <span class="edition-tag">مجموعة اكتشف الرياض • إصدار محدود</span>
@@ -966,7 +976,6 @@
   <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
 
   <script>
-    // ضع رقم الواتساب الخاص بمتجرك هنا بصيغة دولية بدون +
     const WHATSAPP_PHONE = "966500000000";
 
     const models = [
@@ -1207,7 +1216,6 @@
       setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    // Initialize
     renderModel();
     updateCartUI();
   </script>
