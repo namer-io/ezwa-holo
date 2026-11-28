@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #04070d;
-      --bg-panel: rgba(10, 17, 28, 0.84);
+      --bg-void: #03060c;
+      --bg-panel: rgba(10, 17, 28, 0.86);
       --cyan: #38e8ff;
-      --cyan-soft: rgba(56, 232, 255, 0.16);
-      --cyan-border: rgba(56, 232, 255, 0.34);
+      --cyan-soft: rgba(56, 232, 255, 0.14);
+      --cyan-border: rgba(56, 232, 255, 0.3);
       --gold: #d4af37;
       --gold-light: #f3d778;
       --gold-soft: rgba(212, 175, 55, 0.16);
-      --gold-border: rgba(212, 175, 55, 0.38);
+      --gold-border: rgba(212, 175, 55, 0.36);
       --text-main: #f4f7fb;
       --text-muted: #93a4bc;
     }
@@ -32,26 +32,14 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 50% 18%, rgba(56, 232, 255, 0.09), transparent 48%),
-        radial-gradient(circle at 50% 78%, rgba(212, 175, 55, 0.08), transparent 50%),
+        radial-gradient(circle at 50% 28%, rgba(56, 232, 255, 0.08), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.06), transparent 50%),
         var(--bg-void);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(56, 232, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 232, 255, 0.03) 1px, transparent 1px);
-      background-size: 42px 42px;
-      pointer-events: none;
-      z-index: 0;
     }
 
     header {
@@ -61,47 +49,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 24px;
-      background: rgba(4, 7, 13, 0.88);
+      padding: 13px 20px;
+      background: rgba(3, 6, 12, 0.9);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 232, 255, 0.15);
+      border-bottom: 1px solid rgba(56, 232, 255, 0.12);
     }
 
     .brand {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 9px;
     }
 
     .brand-ar {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--gold-light);
-      letter-spacing: 0.5px;
     }
 
     .brand-en {
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 3px;
       color: var(--cyan);
-      opacity: 0.9;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn-pill {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--cyan-border);
       color: var(--text-main);
-      padding: 7px 15px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -120,23 +106,17 @@
       color: var(--gold-light);
     }
 
-    .cart-btn:hover {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
-
     .cart-badge {
       background: var(--gold);
       color: #090b10;
       font-weight: 800;
-      font-size: 0.75rem;
-      min-width: 20px;
-      height: 20px;
+      font-size: 0.74rem;
+      min-width: 19px;
+      height: 19px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 5px;
     }
 
     main {
@@ -144,24 +124,24 @@
       z-index: 1;
       flex: 1;
       width: 100%;
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 18px 18px 38px;
+      padding: 14px 16px 36px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    /* Concierge Host Banner */
+    /* Concierge Host Bar */
     .host-bar {
       background: var(--bg-panel);
       border: 1px solid var(--cyan-border);
       border-radius: 18px;
-      padding: 14px 18px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(56, 232, 255, 0.05);
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     .host-orb {
@@ -176,41 +156,68 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--gold-light);
-      animation: pulseOrb 3.2s infinite ease-in-out;
-    }
-
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 14px rgba(56, 232, 255, 0.4); }
-      50% { transform: scale(1.05); box-shadow: 0 0 24px rgba(212, 175, 55, 0.5); }
     }
 
     .host-content {
       flex: 1;
     }
 
+    .host-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
     .host-label {
       font-size: 0.78rem;
       color: var(--cyan);
       font-weight: 700;
-      margin-bottom: 2px;
+    }
+
+    .host-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voice-btn {
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.18), rgba(212, 175, 55, 0.18));
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .voice-btn.speaking {
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(56, 232, 255, 0.4);
     }
 
     .model-counter {
       color: var(--gold-light);
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
-      padding: 1px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
     .host-message {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.55;
       color: var(--text-main);
     }
@@ -219,8 +226,8 @@
     .showcase-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      align-items: stretch;
+      gap: 20px;
+      align-items: center;
     }
 
     @media (max-width: 860px) {
@@ -229,39 +236,37 @@
       }
     }
 
-    /* Hologram Stage */
+    /* Frameless Hologram Stage (No Box Around Image) */
     .holo-stage-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(10, 18, 30, 0.78) 0%, rgba(5, 9, 16, 0.95) 100%);
-      border: 1px solid var(--cyan-border);
-      border-radius: 24px;
-      padding: 18px 16px 26px;
+      background: transparent;
+      border: none;
+      padding: 6px 0 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      min-height: 570px;
-      overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      min-height: 520px;
     }
 
     @media (max-width: 600px) {
       .holo-stage-card {
-        min-height: 490px;
+        min-height: 440px;
       }
     }
 
     .stage-tabs {
       position: relative;
-      z-index: 5;
+      z-index: 6;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      background: rgba(4, 8, 15, 0.84);
+      background: rgba(10, 17, 28, 0.85);
       padding: 5px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--cyan-border);
+      backdrop-filter: blur(8px);
     }
 
     .stage-tab {
@@ -269,22 +274,21 @@
       border: none;
       color: var(--text-muted);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.22s ease;
     }
 
     .stage-tab.active {
-      background: linear-gradient(135deg, rgba(56, 232, 255, 0.24), rgba(212, 175, 55, 0.24));
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.25), rgba(212, 175, 55, 0.25));
       color: #fff;
       border: 1px solid var(--cyan-border);
-      box-shadow: 0 0 14px rgba(56, 232, 255, 0.22);
     }
 
-    /* Hologram Beam & Floating Product */
+    /* Melted / Dissolved Hologram Image Viewport */
     .holo-viewport {
       position: relative;
       width: 100%;
@@ -292,67 +296,54 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 0 16px;
-      overflow: hidden;
+      padding: 10px 0 8px;
     }
 
-    .holo-beam {
+    .holo-ambient-glow {
       position: absolute;
-      bottom: 10px;
-      width: 340px;
-      height: 430px;
-      background: conic-gradient(from 180deg at 50% 100%, transparent 140deg, rgba(56, 232, 255, 0.16) 170deg, rgba(212, 175, 55, 0.14) 190deg, transparent 220deg);
-      filter: blur(12px);
+      width: 310px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 232, 255, 0.14) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 72%);
+      filter: blur(18px);
       pointer-events: none;
       z-index: 1;
     }
 
-    .holo-scanline {
-      position: absolute;
-      inset: 10% 12%;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(56, 232, 255, 0.04) 0px,
-        rgba(56, 232, 255, 0.04) 1px,
-        transparent 2px,
-        transparent 6px
-      );
-      pointer-events: none;
-      z-index: 3;
-      border-radius: 50%;
-      opacity: 0.55;
-    }
-
+    /* Dissolves image edges smoothly into the dark background with sharp contrast */
     .product-float {
       position: relative;
       z-index: 2;
-      height: 455px;
+      height: 430px;
       width: auto;
-      max-width: 96%;
+      max-width: 94%;
       object-fit: contain;
-      filter: drop-shadow(0 14px 26px rgba(56, 232, 255, 0.26)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.18));
+      contrast: 1.08;
+      filter: contrast(1.08) brightness(1.04) drop-shadow(0 16px 28px rgba(56, 232, 255, 0.22));
+      -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 66%, rgba(0, 0, 0, 0.7) 80%, transparent 98%);
+      mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 66%, rgba(0, 0, 0, 0.7) 80%, transparent 98%);
       animation: hoverHolo 4s ease-in-out infinite;
       transition: opacity 0.25s ease;
     }
 
     @media (max-width: 600px) {
       .product-float {
-        height: 375px;
+        height: 365px;
       }
     }
 
     @keyframes hoverHolo {
-      0%, 100% { transform: scale(1.22) translateY(0px); }
-      50% { transform: scale(1.22) translateY(-8px); }
+      0%, 100% { transform: scale(1.16) translateY(0px); }
+      50% { transform: scale(1.16) translateY(-7px); }
     }
 
     /* Hologram Base Rings */
     .holo-base {
       position: relative;
       z-index: 2;
-      width: 280px;
-      height: 42px;
-      margin-top: -18px;
+      width: 270px;
+      height: 40px;
+      margin-top: -16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -360,29 +351,29 @@
 
     .ring-outer {
       position: absolute;
-      width: 280px;
-      height: 40px;
+      width: 270px;
+      height: 38px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
-      box-shadow: 0 0 24px rgba(56, 232, 255, 0.58), inset 0 0 16px rgba(56, 232, 255, 0.35);
+      box-shadow: 0 0 24px rgba(56, 232, 255, 0.55), inset 0 0 14px rgba(56, 232, 255, 0.3);
     }
 
     .ring-inner {
       position: absolute;
-      width: 190px;
-      height: 24px;
+      width: 185px;
+      height: 22px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       box-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
     }
 
-    /* Special Stage Views: Picture Frame & NFC */
+    /* Special Views: Picture Frame & NFC */
     .special-view {
       display: none;
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 360px;
+      max-width: 350px;
       text-align: center;
       animation: fadeIn 0.3s ease;
       margin: auto 0;
@@ -409,12 +400,13 @@
     }
 
     .picture-frame-box img {
-      height: 270px;
+      height: 255px;
       width: auto;
       object-fit: contain;
       margin: 0 auto;
       display: block;
-      transform: scale(1.18);
+      -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 68%, transparent 98%);
+      mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 68%, transparent 98%);
     }
 
     .frame-plaque {
@@ -426,7 +418,6 @@
       font-size: 0.76rem;
       font-weight: 800;
       border-radius: 4px;
-      letter-spacing: 0.4px;
     }
 
     .nfc-card-box {
@@ -456,8 +447,8 @@
     }
 
     .nfc-pulse {
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       margin: 0 auto 12px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
@@ -474,11 +465,11 @@
       background: var(--bg-panel);
       border: 1px solid var(--gold-border);
       border-radius: 24px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 15px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
@@ -497,43 +488,43 @@
     }
 
     .product-title {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #fff;
       margin-top: 8px;
     }
 
     .product-subtitle {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-top: 6px;
-      line-height: 1.65;
+      margin-top: 5px;
+      line-height: 1.6;
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding: 13px 15px;
+      padding: 12px 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
     }
 
     .price-value {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--gold-light);
     }
 
     .price-currency {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--gold);
       margin-right: 4px;
     }
 
     .frame-included-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--cyan);
       font-weight: 700;
     }
@@ -548,8 +539,8 @@
       background: rgba(56, 232, 255, 0.05);
       border: 1px solid rgba(56, 232, 255, 0.16);
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.83rem;
+      padding: 9px 11px;
+      font-size: 0.82rem;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -566,7 +557,7 @@
 
     .size-section label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 8px;
@@ -583,23 +574,18 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       font-family: 'Cinzel', sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 11px 0;
+      padding: 10px 0;
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
-    }
-
-    .size-btn:hover {
-      border-color: var(--cyan);
     }
 
     .size-btn.selected {
       background: linear-gradient(135deg, rgba(56, 232, 255, 0.2), rgba(212, 175, 55, 0.24));
       border-color: var(--gold);
       color: var(--gold-light);
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
     }
 
     .primary-actions {
@@ -616,16 +602,10 @@
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
       color: #0b0d12;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
       box-shadow: 0 8px 24px rgba(212, 175, 55, 0.32);
-    }
-
-    .btn-add-cart:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
     }
 
     .nav-models-row {
@@ -644,18 +624,12 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .btn-nav-model:hover {
-      background: rgba(56, 232, 255, 0.18);
-      color: #fff;
-    }
-
-    /* All Models Grid View */
+    /* All Models Grid */
     .all-models-section {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
 
@@ -672,16 +646,15 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      overflow: hidden;
     }
 
     .mini-card img {
-      height: 290px;
+      height: 270px;
       width: auto;
       object-fit: contain;
       margin: 0 auto;
-      transform: scale(1.18);
-      filter: drop-shadow(0 8px 18px rgba(56, 232, 255, 0.22));
+      -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 66%, transparent 98%);
+      mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 66%, transparent 98%);
     }
 
     /* Cart Drawer */
@@ -735,7 +708,6 @@
       height: 34px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 1rem;
     }
 
     .cart-items {
@@ -758,8 +730,8 @@
     }
 
     .cart-item img {
-      width: 60px;
-      height: 72px;
+      width: 58px;
+      height: 68px;
       object-fit: contain;
     }
 
@@ -820,7 +792,6 @@
       font-size: 0.88rem;
       font-weight: 700;
       z-index: 60;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       transition: transform 0.3s ease;
     }
 
@@ -846,13 +817,16 @@
   </header>
 
   <main>
-    <!-- Concierge Host -->
+    <!-- Concierge Host with Voice -->
     <section class="host-bar">
       <div class="host-orb">عِزوة</div>
       <div class="host-content">
-        <div class="host-label">
-          <span>مضيف عِزوة</span>
-          <span class="model-counter" id="modelCounter">موديل 1 من 2</span>
+        <div class="host-top">
+          <span class="host-label">مضيف عِزوة</span>
+          <div class="host-controls">
+            <button class="voice-btn" id="voiceBtn" onclick="speakHostMessage()">🔊 استمع للترحيب</button>
+            <span class="model-counter" id="modelCounter">موديل 1 من 2</span>
+          </div>
         </div>
         <p class="host-message" id="hostMessage">
           حياك الله في عِزوة.. هذا إصدار قصر المصمك باللون الأسود الفاخر، قَصّة بوكسي فيت قطن 100%، ويوصلك داخل برواز صورة مبتكر مع شريحة NFC في السدو السفلي.
@@ -862,7 +836,7 @@
 
     <!-- Single Model Hologram View -->
     <section class="showcase-grid" id="singleModelView">
-      <!-- Hologram Stage -->
+      <!-- Frameless Hologram Stage -->
       <div class="holo-stage-card">
         <div class="stage-tabs">
           <button class="stage-tab active" data-tab="front" onclick="switchStageTab('front')">أمام</button>
@@ -871,14 +845,11 @@
           <button class="stage-tab" data-tab="nfc" onclick="switchStageTab('nfc')">شريحة NFC 📡</button>
         </div>
 
-        <!-- Product Hologram Viewport -->
         <div class="holo-viewport" id="holoProductViewport">
-          <div class="holo-beam"></div>
-          <div class="holo-scanline"></div>
+          <div class="holo-ambient-glow"></div>
           <img id="stageImage" class="product-float" src="197067.png" alt="تيشيرت عِزوة" />
         </div>
 
-        <!-- Frame Preview Viewport -->
         <div class="special-view" id="frameSpecialView">
           <div class="picture-frame-box">
             <img id="framePreviewImg" src="197067.png" alt="تغليف برواز الصورة" />
@@ -889,7 +860,6 @@
           </p>
         </div>
 
-        <!-- NFC Sadu Preview Viewport -->
         <div class="special-view" id="nfcSpecialView">
           <div class="nfc-card-box">
             <div class="nfc-pulse">📡</div>
@@ -907,7 +877,7 @@
         </div>
       </div>
 
-      <!-- Product Info & Controls -->
+      <!-- Product Info -->
       <div class="details-card">
         <div>
           <span class="edition-tag">مجموعة اكتشف الرياض • إصدار محدود</span>
@@ -952,7 +922,7 @@
       </div>
     </section>
 
-    <!-- All Models Grid (Hidden by default) -->
+    <!-- All Models Grid -->
     <section class="all-models-section" id="allModelsView"></section>
   </main>
 
@@ -985,6 +955,7 @@
         price: 199,
         frontImg: "197067.png",
         backImg: "197066.png",
+        audioFile: "welcome-black.mp3",
         desc: "تيشيرت بوكسي فيت باللون الأسود الفاخر، قطن 100%، شعار EZWA مطبوع على الصدر وطبعة قصر المصمك الذهبية في الخلف مع سدو سفلي وشريحة NFC.",
         hostIntro: "حياك الله في عِزوة.. هذا إصدار قصر المصمك باللون الأسود الفاخر، قَصّة بوكسي فيت قطن 100%، ويوصلك داخل برواز صورة مبتكر مع شريحة NFC في السدو السفلي."
       },
@@ -994,6 +965,7 @@
         price: 199,
         frontImg: "197057.png",
         backImg: "197063.png",
+        audioFile: "welcome-burgundy.mp3",
         desc: "تيشيرت بوكسي فيت باللون العنابي الملكي، قطن 100%، يجمع بين هيبة اللون العنابي وتفاصيل السدو التراثي وشريحة NFC المدمجة في الحافة السفلية.",
         hostIntro: "وهذا الموديل الثاني باللون العنابي الملكي.. نفس فخامة القطن 100% وقَصّة البوكسي فيت، تقدر تقلّب القطعة وتشوفها من الخلف أو داخل البرواز."
       }
@@ -1004,6 +976,72 @@
     let selectedSize = "M";
     let isAllView = false;
     let cart = [];
+    let currentAudio = null;
+
+    // Hologram Soft Sci-Fi Chime using Web Audio API
+    function playHoloChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.23);
+      } catch (e) {}
+    }
+
+    // Play Custom Audio File (if uploaded) or Arabic Speech Synthesis Fallback
+    function speakHostMessage() {
+      const voiceBtn = document.getElementById("voiceBtn");
+      const m = models[currentIndex];
+      const text = document.getElementById("hostMessage").textContent.trim();
+
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      playHoloChime();
+      voiceBtn.classList.add("speaking");
+      voiceBtn.textContent = "🔊 جاري الترحيب...";
+
+      // Try custom recorded MP3 in repo first (e.g., welcome-black.mp3), fallback to Speech API
+      const audio = new Audio(m.audioFile);
+      currentAudio = audio;
+      audio.onended = () => {
+        voiceBtn.classList.remove("speaking");
+        voiceBtn.textContent = "🔊 استمع للترحيب";
+      };
+      audio.onerror = () => {
+        if ("speechSynthesis" in window) {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "ar-SA";
+          utter.rate = 0.96;
+          utter.onend = () => {
+            voiceBtn.classList.remove("speaking");
+            voiceBtn.textContent = "🔊 استمع للترحيب";
+          };
+          utter.onerror = () => {
+            voiceBtn.classList.remove("speaking");
+            voiceBtn.textContent = "🔊 استمع للترحيب";
+          };
+          window.speechSynthesis.speak(utter);
+        } else {
+          voiceBtn.classList.remove("speaking");
+          voiceBtn.textContent = "🔊 استمع للترحيب";
+        }
+      };
+      audio.play().catch(() => audio.onerror());
+    }
 
     function renderModel() {
       const m = models[currentIndex];
@@ -1033,6 +1071,7 @@
 
     function switchStageTab(tab) {
       currentTab = tab;
+      playHoloChime();
       document.querySelectorAll(".stage-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
@@ -1057,7 +1096,7 @@
         setTimeout(() => {
           stageImg.src = currentTab === "front" ? m.frontImg : m.backImg;
           stageImg.style.opacity = "1";
-        }, 120);
+        }, 110);
       } else if (currentTab === "frame") {
         frameView.classList.add("active");
       } else if (currentTab === "nfc") {
@@ -1072,6 +1111,7 @@
         btn.classList.toggle("active", btn.dataset.tab === "front");
       });
       renderModel();
+      speakHostMessage();
     }
 
     function prevModel() {
@@ -1081,6 +1121,7 @@
         btn.classList.toggle("active", btn.dataset.tab === "front");
       });
       renderModel();
+      speakHostMessage();
     }
 
     function selectSize(size) {
