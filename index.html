@@ -10,7 +10,8 @@
   <style>
     :root {
       --bg-void: #040406;
-      --bg-panel: rgba(13, 11, 8, 0.78);
+      --bg-glass: rgba(14, 12, 9, 0.56);
+      --bg-panel: rgba(14, 12, 9, 0.72);
       --sand: #c8ad85;
       --sand-light: #e5d2b3;
       --sand-soft: rgba(200, 173, 133, 0.16);
@@ -40,146 +41,43 @@
       overflow-x: hidden;
     }
 
-    /* Transparent Space & Subtle Grid Layer */
-    .space-backdrop {
+    /* Transparent Glass Space Background */
+    .space-layer {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 18%, rgba(201, 162, 75, 0.09), transparent 46%),
-        radial-gradient(circle at 50% 72%, rgba(200, 173, 133, 0.07), transparent 52%),
-        linear-gradient(rgba(200, 173, 133, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200, 173, 133, 0.025) 1px, transparent 1px),
-        radial-gradient(1.2px 1.2px at 14% 22%, rgba(229, 210, 179, 0.45), transparent),
-        radial-gradient(1px 1px at 82% 18%, rgba(229, 210, 179, 0.35), transparent),
-        radial-gradient(1.3px 1.3px at 68% 64%, rgba(201, 162, 75, 0.4), transparent),
-        radial-gradient(1px 1px at 26% 84%, rgba(229, 210, 179, 0.3), transparent),
+        radial-gradient(circle at 50% 20%, rgba(201, 162, 75, 0.08), transparent 48%),
+        radial-gradient(circle at 20% 75%, rgba(200, 173, 133, 0.06), transparent 52%),
         transparent;
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Swimming Icons in Space */
-    .swim-icon {
-      display: inline-block;
-      animation: swimSpace 4.6s ease-in-out infinite;
+    #spaceParticlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .swim-icon:nth-child(even) {
-      animation-delay: -1.9s;
+    /* Floating / Swimming Icons */
+    .float-icon {
+      display: inline-block;
+      animation: floatSwim 4.6s ease-in-out infinite;
+    }
+
+    .float-icon:nth-child(even) {
+      animation-delay: -1.8s;
       animation-duration: 5.4s;
     }
 
-    @keyframes swimSpace {
+    @keyframes floatSwim {
       0% { transform: translate(0px, 0px) rotate(0deg); }
       33% { transform: translate(3px, -6px) rotate(3deg); }
       66% { transform: translate(-3px, -3px) rotate(-2deg); }
       100% { transform: translate(0px, 0px) rotate(0deg); }
-    }
-
-    /* Top Pill Header */
-    .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      padding: 12px 16px 6px;
-      background: linear-gradient(180deg, rgba(4, 4, 6, 0.88) 72%, transparent);
-    }
-
-    .top-nav-pill {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: rgba(14, 12, 9, 0.78);
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--sand-light);
-      box-shadow: 0 0 8px var(--sand);
-    }
-
-    .brand-ar {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1;
-    }
-
-    .brand-en {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--sand-light);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-chip-btn {
-      background: var(--sand-soft);
-      border: 1px solid var(--sand-border);
-      color: var(--sand-light);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .cart-pill-btn {
-      background: linear-gradient(135deg, rgba(201, 162, 75, 0.25), rgba(200, 173, 133, 0.16));
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .cart-badge {
-      background: var(--gold);
-      color: #090b10;
-      font-weight: 800;
-      font-size: 0.72rem;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     /* Main Container */
@@ -188,155 +86,83 @@
       z-index: 1;
       flex: 1;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 10px 16px 86px;
+      padding: 20px 16px 40px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      background: transparent;
     }
 
-    /* Hero Emblem & Brand Identity */
-    .hero-emblem-section {
+    /* 1. Top Stack: Emblem -> Name -> Tagline */
+    .brand-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 8px 12px 4px;
-      gap: 8px;
+      gap: 10px;
+      padding: 6px 10px;
     }
 
-    .emblem-ring {
-      position: relative;
-      width: 106px;
-      height: 106px;
+    .emblem-circle {
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(201, 162, 75, 0.16), rgba(10, 9, 7, 0.72) 72%);
+      background: var(--bg-glass);
       border: 1.5px solid var(--gold-border);
-      box-shadow: 0 0 28px rgba(201, 162, 75, 0.24), inset 0 0 18px rgba(200, 173, 133, 0.14);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 28px rgba(201, 162, 75, 0.22), inset 0 0 16px rgba(200, 173, 133, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: swimSpace 5s ease-in-out infinite;
+      animation: floatSwim 5s ease-in-out infinite;
     }
 
-    .emblem-ring img {
+    .emblem-circle img {
       width: 78px;
       height: 78px;
       object-fit: contain;
       filter: drop-shadow(0 4px 12px rgba(201, 162, 75, 0.35));
     }
 
-    .hero-title {
-      font-size: 1.65rem;
+    .brand-title {
+      font-size: 1.7rem;
       font-weight: 800;
       color: #fff;
-      letter-spacing: 0.5px;
+      line-height: 1.25;
     }
 
-    .hero-title span {
+    .brand-title span {
       color: var(--gold-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      margin-right: 6px;
     }
 
-    .hero-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      line-height: 1.6;
-    }
-
-    /* Concierge Host Strip */
-    .host-bar {
-      background: var(--bg-panel);
-      border: 1px solid var(--sand-border);
-      border-radius: 18px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      backdrop-filter: blur(8px);
-    }
-
-    .host-orb {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--sand-light), #6b5638 72%, #120e08);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 16px rgba(200, 173, 133, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.86rem;
-      color: var(--gold-light);
-      animation: swimSpace 4.8s ease-in-out infinite;
-    }
-
-    .host-content {
-      flex: 1;
-    }
-
-    .host-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-      flex-wrap: wrap;
-    }
-
-    .host-label {
-      font-size: 0.8rem;
-      color: var(--sand-light);
-      font-weight: 700;
-    }
-
-    .host-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .voice-btn {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .model-counter {
-      color: var(--gold-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .host-message {
+    .brand-tagline {
       font-size: 0.92rem;
-      line-height: 1.55;
-      color: var(--text-main);
+      font-weight: 600;
+      color: var(--sand-light);
+      max-width: 620px;
+      line-height: 1.65;
     }
 
-    /* Main Screen Shell */
+    /* Main Glass Screen */
     .screen-shell {
-      position: relative;
-      background: rgba(12, 10, 8, 0.68);
+      background: var(--bg-glass);
       border: 1px solid var(--sand-border);
+      backdrop-filter: blur(12px);
       border-radius: 24px;
       padding: 16px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
+    /* 3. Primary Screen Mode Bar: Video / Details / Magnifier Lens */
     .mode-bar {
       display: flex;
       align-items: center;
@@ -355,6 +181,9 @@
       padding: 8px 18px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.22s ease;
     }
 
@@ -367,7 +196,7 @@
 
     .screen-panel {
       display: none;
-      min-height: 440px;
+      min-height: 410px;
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -378,11 +207,11 @@
       display: flex;
     }
 
-    /* 1. Slow Sandy Particle Scan + Central Scanner Line + Magnifier Lens */
-    .holo-viewport {
+    /* Stage Viewport */
+    .stage-viewport {
       position: relative;
       width: 100%;
-      height: 415px;
+      height: 380px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -390,70 +219,8 @@
       background: transparent;
     }
 
-    #particleCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .scan-reveal-box {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    .scan-reveal-box.scanning {
-      animation: particleRevealUpSlow 3.4s cubic-bezier(0.22, 0.75, 0.35, 1) forwards;
-    }
-
-    @keyframes particleRevealUpSlow {
-      0% {
-        clip-path: inset(100% 0 0 0);
-        filter: brightness(1.4) sepia(0.25);
-      }
-      75% {
-        filter: brightness(1.12) sepia(0.08);
-      }
-      100% {
-        clip-path: inset(0% 0 0 0);
-        filter: brightness(1) sepia(0);
-      }
-    }
-
-    .scan-laser-line {
-      position: absolute;
-      left: 50%;
-      bottom: 4%;
-      transform: translateX(-50%);
-      width: 270px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--sand), var(--gold-light), #fff3d6, var(--gold-light), var(--sand), transparent);
-      box-shadow: 0 0 16px var(--sand-light), 0 0 28px var(--gold);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 7;
-    }
-
-    .scan-laser-line.active {
-      animation: laserSweepUpSlow 3.4s cubic-bezier(0.22, 0.75, 0.35, 1) forwards;
-    }
-
-    @keyframes laserSweepUpSlow {
-      0% { bottom: 4%; opacity: 0.98; width: 270px; }
-      88% { opacity: 0.92; width: 225px; }
-      100% { bottom: 94%; opacity: 0; width: 150px; }
-    }
-
     .product-float {
-      height: 390px;
+      height: 365px;
       width: auto;
       max-width: 92%;
       object-fit: contain;
@@ -464,8 +231,8 @@
     }
 
     @media (max-width: 600px) {
-      .holo-viewport { height: 350px; }
-      .product-float { height: 335px; }
+      .stage-viewport { height: 335px; }
+      .product-float { height: 320px; }
     }
 
     @keyframes hoverHolo {
@@ -473,14 +240,15 @@
       50% { transform: scale(1.14) translateY(-6px); }
     }
 
+    /* Magnifier Lens */
     .magnifier-lens {
       position: fixed;
-      width: 152px;
-      height: 152px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
       border: 2px solid var(--gold-light);
       box-shadow: 0 0 24px rgba(201, 162, 75, 0.55), inset 0 0 18px rgba(200, 173, 133, 0.25);
-      background-color: rgba(8, 7, 5, 0.95);
+      background-color: rgba(8, 7, 5, 0.96);
       background-repeat: no-repeat;
       pointer-events: none;
       z-index: 45;
@@ -495,8 +263,8 @@
     .holo-base {
       position: relative;
       width: 260px;
-      height: 36px;
-      margin-top: -12px;
+      height: 34px;
+      margin-top: -10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -505,7 +273,7 @@
     .ring-outer {
       position: absolute;
       width: 260px;
-      height: 34px;
+      height: 32px;
       border-radius: 50%;
       border: 2px solid var(--sand);
       box-shadow: 0 0 22px rgba(200, 173, 133, 0.48), inset 0 0 12px rgba(200, 173, 133, 0.25);
@@ -514,40 +282,43 @@
     .ring-inner {
       position: absolute;
       width: 175px;
-      height: 20px;
+      height: 18px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       box-shadow: 0 0 16px rgba(201, 162, 75, 0.6);
     }
 
-    .sub-controls {
+    /* 4. Under-image buttons: Front & Back only */
+    .side-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-top: 10px;
     }
 
-    .sub-btn {
+    .side-btn {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--gold-border);
       color: var(--gold-light);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 5px 13px;
+      padding: 6px 20px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .sub-btn.active {
+    .side-btn.active {
       background: var(--sand-soft);
       border-color: var(--sand-light);
       color: #fff;
     }
 
-    /* 2. Video View */
+    /* Video Panel */
     .video-box {
       width: 100%;
       max-width: 560px;
@@ -559,11 +330,10 @@
 
     .video-box video {
       width: 100%;
-      max-height: 380px;
+      max-height: 360px;
       border-radius: 16px;
       border: 1px solid var(--sand-border);
       background: rgba(4, 4, 3, 0.85);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
     }
 
     .video-switch-row {
@@ -573,40 +343,24 @@
       justify-content: center;
     }
 
-    /* 3. Details View */
+    /* Details Panel */
     .details-box {
       width: 100%;
       max-width: 640px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding: 6px 4px;
     }
 
-    .details-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 10px;
-    }
-
     .details-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: #fff;
     }
 
-    .details-price {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-
     .details-desc {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.65;
     }
@@ -615,6 +369,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
+    }
+
+    @media (max-width: 540px) {
+      .specs-grid { grid-template-columns: 1fr; }
     }
 
     .spec-pill {
@@ -636,8 +394,8 @@
       flex-shrink: 0;
     }
 
-    /* Bottom Action Bar */
-    .bottom-bar {
+    /* 5. Separated Price Row + Add to Cart + Prev / Next */
+    .purchase-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -647,21 +405,43 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .price-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .price-cur {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sand-light);
+    }
+
     .size-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .size-btn {
-      width: 40px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -672,7 +452,7 @@
       color: var(--gold-light);
     }
 
-    .action-group {
+    .controls-group {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -680,133 +460,142 @@
     }
 
     .btn-add-cart {
-      padding: 10px 20px;
+      padding: 9px 18px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
       color: #0b0d12;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-nav-model {
-      padding: 9px 14px;
+    .btn-nav {
+      padding: 8px 14px;
       border-radius: 12px;
       background: var(--sand-soft);
       border: 1px solid var(--sand-border);
       color: var(--sand-light);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* 6 & 7. Small Interactive Icons Strip: Verification, Policy, Signatures, Robot, Cart */
+    .quick-icons-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 6px 4px;
+    }
+
+    .mini-icon-btn {
+      background: var(--bg-glass);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .mini-icon-btn:hover, .mini-icon-btn.active {
+      border-color: var(--sand-light);
+      background: var(--sand-soft);
+      color: var(--gold-light);
+    }
+
+    .badge-dot {
+      background: var(--gold);
+      color: #090b10;
+      font-weight: 800;
+      font-size: 0.7rem;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Expandable Section Drawer/Panel for Verification / Policy / Signatures */
+    .info-drawer-panel {
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 16px;
+      animation: fadePanel 0.25s ease;
+    }
+
+    .info-drawer-panel.open {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-heading {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.75rem;
       cursor: pointer;
     }
 
-    /* Official Verification & Return Policy Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .glass-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 16px;
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-heading {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-text {
-      font-size: 0.85rem;
+    .panel-body-text {
+      font-size: 0.86rem;
       color: var(--text-muted);
       line-height: 1.65;
     }
 
-    .verify-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .qr-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: #f5f2ec;
-      padding: 6px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .qr-cell {
-      background: #090806;
-      border-radius: 1px;
-    }
-
-    .qr-cell.empty {
-      background: transparent;
-    }
-
-    .verify-meta {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.82rem;
-    }
-
-    .verify-code {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--sand-light);
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
-    .verify-btn {
-      align-self: flex-start;
-      margin-top: 6px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #090b10;
-      border: none;
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Visitor Signatures */
     .sig-form {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
     .sig-input {
@@ -814,15 +603,11 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       outline: none;
-    }
-
-    .sig-input:focus {
-      border-color: var(--sand-light);
     }
 
     .sig-submit {
@@ -831,9 +616,9 @@
       color: #110d06;
       border: none;
       border-radius: 10px;
-      padding: 8px 16px;
+      padding: 7px 15px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -841,8 +626,8 @@
     .signatures-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 160px;
+      gap: 7px;
+      max-height: 150px;
       overflow-y: auto;
     }
 
@@ -860,38 +645,39 @@
       margin-bottom: 2px;
     }
 
-    /* Floating Bottom Quick Bar */
-    .floating-dock {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      z-index: 35;
-      pointer-events: none;
+    /* Robot Assistant Modal */
+    .robot-box {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1040px;
-      margin: 0 auto;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .dock-btn {
-      pointer-events: auto;
-      background: rgba(14, 12, 9, 0.88);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
-      backdrop-filter: blur(10px);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
+    .robot-chips {
+      display: flex;
+      flex-wrap: wrap;
       gap: 7px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      animation: swimSpace 5s ease-in-out infinite;
+    }
+
+    .robot-chip {
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
+      color: var(--sand-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .robot-reply {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
     /* Cart Drawer */
@@ -915,7 +701,7 @@
       bottom: 0;
       width: 100%;
       max-width: 380px;
-      background: #0b0907;
+      background: rgba(11, 9, 7, 0.95);
       border-right: 1px solid var(--gold-border);
       z-index: 50;
       transform: translateX(-100%);
@@ -1008,7 +794,7 @@
 
     .toast {
       position: fixed;
-      bottom: 72px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #14100b;
@@ -1029,85 +815,42 @@
 </head>
 <body>
 
-  <div class="space-backdrop"></div>
+  <div class="space-layer"></div>
+  <canvas id="spaceParticlesCanvas"></canvas>
   <div class="magnifier-lens" id="magnifierLens"></div>
 
-  <!-- Top Pill Bar -->
-  <header class="top-header">
-    <div class="top-nav-pill">
-      <div class="brand-group">
-        <span class="status-dot"></span>
-        <span class="brand-ar">عِـزوة</span>
-        <span class="brand-en">EZWA</span>
-      </div>
-
-      <div class="nav-actions">
-        <button class="nav-chip-btn" onclick="scrollToVerification()">
-          <span class="swim-icon">🛡️</span>
-          <span>توثيق المتجر الرسمي</span>
-        </button>
-        <button class="cart-pill-btn" onclick="openCart()">
-          <span class="swim-icon">🛍️</span>
-          <span>السلة</span>
-          <span class="cart-badge" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
   <main>
-    <!-- Hero Emblem -->
-    <section class="hero-emblem-section">
-      <div class="emblem-ring">
+    <!-- 1. Emblem -> Name -> Tagline -->
+    <header class="brand-hero">
+      <div class="emblem-circle">
         <img src="ezwa-emblem.png" alt="شعار عِزوة" onerror="this.style.display='none'" />
       </div>
-      <h1 class="hero-title">عِـزوة — <span>EZWA</span></h1>
-      <p class="hero-sub">
-        تيشيرت بوكسي فيت قطن 100% بهوية قصر المصمك وحافة سدو سفلية مدمجة بشريحة NFC • السعر 199 ر.س • المقاسات S, M, L, XL
-      </p>
-    </section>
+      <div class="brand-title">عِـزوة <span>EZWA</span></div>
+      <p class="brand-tagline">أزياء رجالية فاخرة مدمجة بتقنية NFC وتوثيق الملكية السحابي</p>
+    </header>
 
-    <!-- Concierge Host -->
-    <section class="host-bar" id="hostSection">
-      <div class="host-orb">عِزوة</div>
-      <div class="host-content">
-        <div class="host-top">
-          <span class="host-label">مضيف عِزوة</span>
-          <div class="host-controls">
-            <button class="voice-btn" id="voiceBtn" onclick="speakHostMessage()">
-              <span class="swim-icon">🔊</span> استمع
-            </button>
-            <span class="model-counter" id="modelCounter">موديل 1 من 2</span>
-          </div>
-        </div>
-        <p class="host-message" id="hostMessage">
-          حياك الله في عِزوة.. هذا إصدار قصر المصمك باللون الأسود الفاخر، قَصّة بوكسي فيت قطن 100% مع شريحة NFC في السدو السفلي.
-        </p>
-      </div>
-    </section>
-
-    <!-- Main Hologram Screen -->
+    <!-- Main Glass Hologram Screen -->
     <section class="screen-shell">
+      <!-- 3. Screen Mode Buttons: Video / Details / Magnifier Lens -->
       <div class="mode-bar">
-        <button class="mode-btn active" data-mode="scan" onclick="switchScreenMode('scan')">
-          <span class="swim-icon">✨</span> العرض الذري
+        <button class="mode-btn active" id="modeViewBtn" onclick="setMode('view')">
+          <span class="float-icon">✨</span> العرض
         </button>
-        <button class="mode-btn" data-mode="video" onclick="switchScreenMode('video')">
-          <span class="swim-icon">🎬</span> الفيديو
+        <button class="mode-btn" id="modeVideoBtn" onclick="setMode('video')">
+          <span class="float-icon">🎬</span> الفيديو
         </button>
-        <button class="mode-btn" data-mode="details" onclick="switchScreenMode('details')">
-          <span class="swim-icon">📋</span> التفاصيل
+        <button class="mode-btn" id="modeDetailsBtn" onclick="setMode('details')">
+          <span class="float-icon">📋</span> التفاصيل
+        </button>
+        <button class="mode-btn" id="modeLensBtn" onclick="toggleLens()">
+          <span class="float-icon">🔍</span> عدسة التكبير
         </button>
       </div>
 
-      <!-- 1. Particle Scan Screen -->
-      <div class="screen-panel active" id="panel-scan">
-        <div class="holo-viewport" id="holoViewport">
-          <canvas id="particleCanvas"></canvas>
-          <div class="scan-laser-line" id="scanLaserLine"></div>
-          <div class="scan-reveal-box" id="scanRevealBox">
-            <img id="stageImage" class="product-float" src="197067.png" alt="تيشيرت عِزوة" />
-          </div>
+      <!-- Product View -->
+      <div class="screen-panel active" id="panel-view">
+        <div class="stage-viewport">
+          <img id="stageImage" class="product-float" src="197067.png" alt="تيشيرت عِزوة" />
         </div>
 
         <div class="holo-base">
@@ -1115,139 +858,150 @@
           <div class="ring-inner"></div>
         </div>
 
-        <div class="sub-controls">
-          <button class="sub-btn active" id="btnFront" onclick="setSide('front')">أمام</button>
-          <button class="sub-btn" id="btnBack" onclick="setSide('back')">خلف (المصمك)</button>
-          <button class="sub-btn" id="lensToggleBtn" onclick="toggleMagnifier()">
-            <span class="swim-icon">🔍</span> عدسة التكبير
+        <!-- 4. Under-image buttons: Front & Back only -->
+        <div class="side-controls">
+          <button class="side-btn active" id="btnFront" onclick="setSide('front')">
+            <span class="float-icon">👕</span> أمام
           </button>
-          <button class="sub-btn" onclick="triggerParticleScan()">
-            <span class="swim-icon">↻</span> إعادة المسح
+          <button class="side-btn" id="btnBack" onclick="setSide('back')">
+            <span class="float-icon">🏛️</span> خلف
           </button>
         </div>
       </div>
 
-      <!-- 2. Video Screen -->
+      <!-- Video Panel -->
       <div class="screen-panel" id="panel-video">
         <div class="video-box">
           <video id="productVideo" controls playsinline preload="metadata" src="masmak-nfc-scan.mp4"></video>
           <div class="video-switch-row">
-            <button class="sub-btn active" id="vidBtn1" onclick="selectVideo('masmak-nfc-scan.mp4', 1)">
-              <span class="swim-icon">📡</span> مسح شريحة NFC
+            <button class="side-btn active" id="vidBtn1" onclick="selectVideo('masmak-nfc-scan.mp4', 1)">
+              <span class="float-icon">📡</span> مسح NFC
             </button>
-            <button class="sub-btn" id="vidBtn2" onclick="selectVideo('masmak-sadu-detail.mp4', 2)">
-              <span class="swim-icon">🧵</span> تفاصيل السدو السفلي
+            <button class="side-btn" id="vidBtn2" onclick="selectVideo('masmak-sadu-detail.mp4', 2)">
+              <span class="float-icon">🧵</span> تفاصيل السدو
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 3. Details Screen -->
+      <!-- Details Panel -->
       <div class="screen-panel" id="panel-details">
         <div class="details-box">
-          <div class="details-header">
-            <h2 class="details-title" id="productTitle">تيشيرت قصر المصمك — أسود</h2>
-            <span class="details-price"><span id="productPrice">199</span> ر.س</span>
-          </div>
+          <h2 class="details-title" id="productTitle">تيشيرت قصر المصمك — أسود</h2>
           <p class="details-desc" id="productDesc">
-            تيشيرت بوكسي فيت بقماش قطن 100% فاخر، شعار EZWA مطبوع على الصدر وطبعة هندسية لقصر المصمك في الخلف وحافة سدو سفلية تحمل شريحة NFC.
+            تيشيرت بوكسي فيت بقماش قطن 100% فاخر، طبعة قصر المصمك وحافة سدو سفلية تحمل شريحة NFC لتوثيق الملكية السحابي.
           </p>
           <div class="specs-grid">
             <div class="spec-pill"><span class="spec-dot"></span>قَصّة بوكسي فيت (Boxy Fit)</div>
-            <div class="spec-pill"><span class="spec-dot"></span>قطن طبيعي 100%</div>
-            <div class="spec-pill"><span class="spec-dot"></span>طباعة عالية الدقة</div>
+            <div class="spec-pill"><span class="spec-dot"></span>قطن 100%</div>
             <div class="spec-pill"><span class="spec-dot"></span>شريحة NFC في السدو السفلي</div>
+            <div class="spec-pill"><span class="spec-dot"></span>توثيق الملكية السحابي</div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="bottom-bar">
+      <!-- 5. Separated Price + Add to Cart + Prev / Next -->
+      <div class="purchase-row">
+        <div class="price-box">
+          <span class="price-num" id="productPrice">199</span>
+          <span class="price-cur">ر.س</span>
+        </div>
+
         <div class="size-group">
-          <span style="font-size:0.82rem; color:var(--text-muted); margin-left:4px;">المقاس:</span>
           <button class="size-btn" onclick="selectSize('S')">S</button>
           <button class="size-btn selected" onclick="selectSize('M')">M</button>
           <button class="size-btn" onclick="selectSize('L')">L</button>
           <button class="size-btn" onclick="selectSize('XL')">XL</button>
         </div>
 
-        <div class="action-group">
-          <button class="btn-add-cart" onclick="addCurrentToCart()">أضف للسلة • 199 ر.س</button>
-          <button class="btn-nav-model" onclick="prevModel()">→ السابق</button>
-          <button class="btn-nav-model" onclick="nextModel()">التالي ←</button>
+        <div class="controls-group">
+          <button class="btn-add-cart" onclick="addCurrentToCart()">
+            <span class="float-icon">🛍️</span> أضف للسلة
+          </button>
+          <button class="btn-nav" onclick="prevModel()">
+            <span class="float-icon">→</span> السابق
+          </button>
+          <button class="btn-nav" onclick="nextModel()">
+            التالي <span class="float-icon">←</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Official Verification & Return Policy -->
-    <section class="info-grid" id="verificationSection">
-      <div class="glass-card">
-        <div class="card-heading">
-          <span class="swim-icon">🛡️</span>
-          <span>توثيق المتجر الرسمي</span>
-        </div>
-        <div class="verify-row">
-          <div class="qr-box" aria-hidden="true">
-            <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span>
-            <span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span>
-            <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span>
-            <span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span>
-            <span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
-          </div>
-          <div class="verify-meta">
-            <p class="card-text">متجر <strong>عِـزوة | EZWA</strong> معتمد ورسمي لإصدارات التيشيرتات البوكسي فيت قطن 100% المزودة بالسدو السفلي وشريحة NFC.</p>
-            <span class="verify-code">رمز التوثيق: EZWA-OFFICIAL-NFC</span>
-            <button class="verify-btn" onclick="showToast('تم التحقق: المتجر الرسمي موثق ومعتمد ✓')">التحقق من التوثيق الرسمي</button>
-          </div>
-        </div>
+    <!-- 6 & 7. Small Floating Icons: Verification, Policy, Signatures, Robot, Cart -->
+    <section class="quick-icons-strip">
+      <button class="mini-icon-btn" id="iconVerify" onclick="openInfoPanel('verify')">
+        <span class="float-icon">🛡️</span>
+        <span>توثيق المتجر</span>
+      </button>
+      <button class="mini-icon-btn" id="iconPolicy" onclick="openInfoPanel('policy')">
+        <span class="float-icon">🔄</span>
+        <span>سياسة الاسترجاع</span>
+      </button>
+      <button class="mini-icon-btn" id="iconSignatures" onclick="openInfoPanel('signatures')">
+        <span class="float-icon">✍️</span>
+        <span>توقيع الزوار</span>
+      </button>
+      <button class="mini-icon-btn" id="iconRobot" onclick="openInfoPanel('robot')">
+        <span class="float-icon">🤖</span>
+        <span>الروبوت</span>
+      </button>
+      <button class="mini-icon-btn" onclick="openCart()">
+        <span class="float-icon">🛒</span>
+        <span>السلة</span>
+        <span class="badge-dot" id="cartCount">0</span>
+      </button>
+    </section>
+
+    <!-- Expandable Info Panel -->
+    <section class="info-drawer-panel" id="infoDrawerPanel">
+      <div class="panel-top">
+        <div class="panel-heading" id="infoPanelTitle">التفاصيل</div>
+        <button class="panel-close" onclick="closeInfoPanel()">إغلاق</button>
       </div>
 
-      <div class="glass-card">
-        <div class="card-heading">
-          <span class="swim-icon">🔄</span>
-          <span>سياسة الاسترجاع</span>
-        </div>
-        <p class="card-text">
-          يحق للعميل طلب الاستبدال أو الاسترجاع خلال <strong>3 أيام</strong> من تاريخ الاستلام، بشرط أن تكون القطعة بحالتها الأصلية وغير ملبوسة أو مغسولة، مع سلامة السدو السفلي وشريحة NFC.
+      <!-- Verification Content -->
+      <div id="content-verify" style="display:none;">
+        <p class="panel-body-text">
+          متجر <strong>عِـزوة | EZWA</strong> معتمد ورسمي لإصدارات التيشيرتات البوكسي فيت قطن 100% المزودة بالسدو السفلي وشريحة NFC وتوثيق الملكية السحابي.
         </p>
       </div>
-    </section>
 
-    <!-- Visitor Signatures -->
-    <section class="glass-card">
-      <div class="card-heading">
-        <span class="swim-icon">✍️</span>
-        <span>توقيع الزوار</span>
+      <!-- Policy Content -->
+      <div id="content-policy" style="display:none;">
+        <p class="panel-body-text">
+          يمكن طلب الاستبدال أو الاسترجاع خلال <strong>3 أيام</strong> من تاريخ الاستلام بشرط بقاء القطعة بحالتها الأصلية وغير ملبوسة أو مغسولة، مع سلامة السدو السفلي وشريحة NFC.
+        </p>
       </div>
-      <form class="sig-form" onsubmit="addVisitorSignature(event)">
-        <input class="sig-input" id="visitorName" type="text" placeholder="اسمك أو توقيعك..." required />
-        <input class="sig-input" id="visitorNote" type="text" placeholder="كلمة أو أثر تتركه في عِزوة..." required />
-        <button class="sig-submit" type="submit">سجّل توقيعك</button>
-      </form>
-      <div class="signatures-list" id="signaturesList">
-        <div class="visitor-note">
-          <strong>فيصل القحطاني</strong>
-          <span>تفاصيل المصمك والسدو مع الـ NFC فكرة مختلفة ومميزة.</span>
+
+      <!-- Signatures Content -->
+      <div id="content-signatures" style="display:none;">
+        <form class="sig-form" onsubmit="addVisitorSignature(event)">
+          <input class="sig-input" id="visitorName" type="text" placeholder="اسمك أو توقيعك..." required />
+          <input class="sig-input" id="visitorNote" type="text" placeholder="كلمة أو أثر تتركه في عِزوة..." required />
+          <button class="sig-submit" type="submit">سجّل توقيعك</button>
+        </form>
+        <div class="signatures-list" id="signaturesList">
+          <div class="visitor-note">
+            <strong>فيصل القحطاني</strong>
+            <span>تفاصيل السدو وشريحة NFC فكرة مختلفة ومميزة.</span>
+          </div>
         </div>
-        <div class="visitor-note">
-          <strong>عبدالله السبيعي</strong>
-          <span>قَصّة البوكسي مريحة واللون الرملي والذهبي يفتح النفس.</span>
+      </div>
+
+      <!-- Robot Content -->
+      <div id="content-robot" class="robot-box" style="display:none;">
+        <div class="robot-chips">
+          <button class="robot-chip" onclick="askRobot('specs')">المواصفات والخامة</button>
+          <button class="robot-chip" onclick="askRobot('nfc')">شريحة NFC والسدو</button>
+          <button class="robot-chip" onclick="askRobot('price')">السعر والمقاسات</button>
+        </div>
+        <div class="robot-reply" id="robotReply">
+          أهلاً بك.. أنا مساعد عِزوة الآلي، اختر أي سؤال سريع لأعطيك المعلومة مباشرة.
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Floating Bottom Quick Buttons -->
-  <div class="floating-dock">
-    <button class="dock-btn" onclick="openCart()">
-      <span class="swim-icon">🛍️</span>
-      <span>السلة (<span id="dockCartCount">0</span>)</span>
-    </button>
-    <button class="dock-btn" onclick="focusHost()">
-      <span class="swim-icon">✨</span>
-      <span>مضيف عِزوة</span>
-    </button>
-  </div>
 
   <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
@@ -1278,9 +1032,7 @@
         price: 199,
         frontImg: "197067.png",
         backImg: "197066.png",
-        audioFile: "welcome-black.mp3",
-        desc: "تيشيرت بوكسي فيت باللون الأسود الفاخر، قطن 100%، شعار EZWA مطبوع على الصدر وطبعة هندسية لقصر المصمك في الخلف وحافة سدو سفلية تحمل شريحة NFC.",
-        hostIntro: "حياك الله في عِزوة.. هذا إصدار قصر المصمك باللون الأسود الفاخر، قَصّة بوكسي فيت قطن 100% مع شريحة NFC في السدو السفلي."
+        desc: "تيشيرت بوكسي فيت بقماش قطن 100% فاخر، طبعة قصر المصمك وحافة سدو سفلية تحمل شريحة NFC لتوثيق الملكية السحابي."
       },
       {
         id: "masmak-burgundy",
@@ -1288,161 +1040,78 @@
         price: 199,
         frontImg: "197057.png",
         backImg: "197063.png",
-        audioFile: "welcome-burgundy.mp3",
-        desc: "تيشيرت بوكسي فيت باللون العنابي الملكي، قطن 100%، يجمع بين هيبة اللون العنابي وتفاصيل السدو التراثي وشريحة NFC المدمجة في الحافة السفلية.",
-        hostIntro: "وهذا الموديل الثاني باللون العنابي الملكي.. نفس فخامة القطن 100% وقَصّة البوكسي فيت، تقدر تشوف الفيديو أو التفاصيل أو تستخدم العدسة."
+        desc: "تيشيرت بوكسي فيت باللون العنابي الملكي، قطن 100%، بتفاصيل السدو السفلي وشريحة NFC المدمجة لتوثيق الملكية السحابي."
       }
     ];
 
     let currentIndex = 0;
     let currentSide = "front";
     let selectedSize = "M";
-    let lensEnabled = false;
+    let lensActive = false;
+    let activeInfoTab = null;
     let cart = [];
-    let currentAudio = null;
-    let scanAnimFrame = null;
 
-    // Slow Sandy Particle Scan + Central Scanner Line (Bottom to Top)
-    function triggerParticleScan() {
-      const revealBox = document.getElementById("scanRevealBox");
-      const laserLine = document.getElementById("scanLaserLine");
-      const canvas = document.getElementById("particleCanvas");
-      const viewport = document.getElementById("holoViewport");
-
-      if (scanAnimFrame) {
-        cancelAnimationFrame(scanAnimFrame);
-        scanAnimFrame = null;
-      }
-
-      revealBox.classList.remove("scanning");
-      laserLine.classList.remove("active");
-      void revealBox.offsetWidth;
-      revealBox.classList.add("scanning");
-      laserLine.classList.add("active");
-
-      const rect = viewport.getBoundingClientRect();
-      canvas.width = Math.max(rect.width, 320);
-      canvas.height = Math.max(rect.height, 340);
+    // 8. Flying Particles in Space Background
+    (function initSpaceParticles() {
+      const canvas = document.getElementById("spaceParticlesCanvas");
       const ctx = canvas.getContext("2d");
+      let particles = [];
 
-      const sandyPalette = ["#c8ad85", "#e5d2b3", "#c9a24b", "#b5966b", "#d6be96"];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 14000));
+        particles = Array.from({ length: Math.max(30, count) }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45 - 0.12,
+          r: Math.random() * 2.1 + 0.6,
+          color: Math.random() > 0.4 ? "#c8ad85" : "#e5c675",
+          alpha: Math.random() * 0.55 + 0.15
+        }));
+      }
 
-      const particles = Array.from({ length: 115 }, () => ({
-        x: canvas.width * (0.22 + Math.random() * 0.56),
-        yOffset: (Math.random() - 0.5) * 38,
-        vx: (Math.random() - 0.5) * 1.1,
-        vy: -Math.random() * 1.1 - 0.25,
-        size: Math.random() * 3 + 1,
-        color: sandyPalette[Math.floor(Math.random() * sandyPalette.length)],
-        alpha: Math.random() * 0.85 + 0.15
-      }));
-
-      const duration = 3400;
-      const startTime = performance.now();
-
-      function animateParticles(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
+      function step() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
 
-        if (progress < 1) {
-          const scanY = canvas.height * (0.94 - progress * 0.90);
-          particles.forEach(p => {
-            p.x += p.vx;
-            p.yOffset += p.vy * 0.25;
-            const py = scanY + p.yOffset;
-            ctx.beginPath();
-            ctx.arc(p.x, py, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.alpha * (1 - progress * 0.3);
-            ctx.fill();
-          });
-          ctx.globalAlpha = 1;
-          scanAnimFrame = requestAnimationFrame(animateParticles);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
         }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(step);
       }
 
-      scanAnimFrame = requestAnimationFrame(animateParticles);
-    }
+      window.addEventListener("resize", resize);
+      resize();
+      step();
+    })();
 
-    // Magnifier Lens
-    function toggleMagnifier() {
-      lensEnabled = !lensEnabled;
-      const btn = document.getElementById("lensToggleBtn");
-      const lens = document.getElementById("magnifierLens");
-      btn.classList.toggle("active", lensEnabled);
-      if (!lensEnabled) {
-        lens.classList.remove("active");
+    function setMode(mode) {
+      document.getElementById("modeViewBtn").classList.toggle("active", mode === "view");
+      document.getElementById("modeVideoBtn").classList.toggle("active", mode === "video");
+      document.getElementById("modeDetailsBtn").classList.toggle("active", mode === "details");
+
+      document.getElementById("panel-view").classList.toggle("active", mode === "view");
+      document.getElementById("panel-video").classList.toggle("active", mode === "video");
+      document.getElementById("panel-details").classList.toggle("active", mode === "details");
+
+      const vid = document.getElementById("productVideo");
+      if (mode === "video") {
+        hideLens();
+        vid.play().catch(() => {});
       } else {
-        updateLensImage();
-        showToast("حرّك المؤشر أو إصبعك فوق التيشيرت للتكبير");
-      }
-    }
-
-    function updateLensImage() {
-      const img = document.getElementById("stageImage");
-      const lens = document.getElementById("magnifierLens");
-      lens.style.backgroundImage = `url('${img.src}')`;
-    }
-
-    function moveMagnifier(clientX, clientY) {
-      if (!lensEnabled) return;
-      const img = document.getElementById("stageImage");
-      const lens = document.getElementById("magnifierLens");
-      const rect = img.getBoundingClientRect();
-
-      if (
-        clientX >= rect.left &&
-        clientX <= rect.right &&
-        clientY >= rect.top &&
-        clientY <= rect.bottom
-      ) {
-        lens.classList.add("active");
-        lens.style.left = `${clientX}px`;
-        lens.style.top = `${clientY}px`;
-        const zoom = 2.1;
-        const bgW = rect.width * zoom;
-        const bgH = rect.height * zoom;
-        lens.style.backgroundSize = `${bgW}px ${bgH}px`;
-        const relX = clientX - rect.left;
-        const relY = clientY - rect.top;
-        const posX = -(relX * zoom - 76);
-        const posY = -(relY * zoom - 76);
-        lens.style.backgroundPosition = `${posX}px ${posY}px`;
-      } else {
-        lens.classList.remove("active");
-      }
-    }
-
-    document.addEventListener("mousemove", e => moveMagnifier(e.clientX, e.clientY));
-    document.addEventListener("touchmove", e => {
-      if (e.touches && e.touches[0]) {
-        moveMagnifier(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
-
-    function switchScreenMode(mode) {
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
-      });
-      document.querySelectorAll(".screen-panel").forEach(panel => {
-        panel.classList.remove("active");
-      });
-      document.getElementById(`panel-${mode}`).classList.add("active");
-
-      const videoEl = document.getElementById("productVideo");
-      const lens = document.getElementById("magnifierLens");
-      if (mode === "scan") {
-        videoEl.pause();
-        setTimeout(() => triggerParticleScan(), 40);
-      } else if (mode === "video") {
-        lens.classList.remove("active");
-        videoEl.play().catch(() => {});
-      } else {
-        lens.classList.remove("active");
-        videoEl.pause();
+        vid.pause();
       }
     }
 
@@ -1453,28 +1122,25 @@
       const m = models[currentIndex];
       const img = document.getElementById("stageImage");
       img.src = side === "front" ? m.frontImg : m.backImg;
-      updateLensImage();
-      triggerParticleScan();
+      syncLensSrc();
     }
 
     function selectVideo(src, idx) {
-      const videoEl = document.getElementById("productVideo");
-      videoEl.src = src;
-      videoEl.play().catch(() => {});
+      const vid = document.getElementById("productVideo");
+      vid.src = src;
+      vid.play().catch(() => {});
       document.getElementById("vidBtn1").classList.toggle("active", idx === 1);
       document.getElementById("vidBtn2").classList.toggle("active", idx === 2);
     }
 
     function renderModel() {
       const m = models[currentIndex];
-      document.getElementById("modelCounter").textContent = `موديل ${currentIndex + 1} من ${models.length}`;
-      document.getElementById("hostMessage").textContent = m.hostIntro;
       document.getElementById("productTitle").textContent = m.title;
       document.getElementById("productDesc").textContent = m.desc;
       document.getElementById("productPrice").textContent = m.price;
-      document.getElementById("stageImage").src = currentSide === "front" ? m.frontImg : m.backImg;
-      updateLensImage();
-      triggerParticleScan();
+      const img = document.getElementById("stageImage");
+      img.src = currentSide === "front" ? m.frontImg : m.backImg;
+      syncLensSrc();
     }
 
     function nextModel() {
@@ -1500,44 +1166,98 @@
       });
     }
 
-    function speakHostMessage() {
-      const voiceBtn = document.getElementById("voiceBtn");
-      const m = models[currentIndex];
-      const text = document.getElementById("hostMessage").textContent.trim();
-
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
+    /* Magnifier Lens */
+    function toggleLens() {
+      setMode("view");
+      lensActive = !lensActive;
+      document.getElementById("modeLensBtn").classList.toggle("active", lensActive);
+      if (!lensActive) {
+        hideLens();
+      } else {
+        syncLensSrc();
+        showToast("عدسة التكبير مفعّلة — مرّر على القطعة");
       }
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+    }
+
+    function hideLens() {
+      document.getElementById("magnifierLens").classList.remove("active");
+    }
+
+    function syncLensSrc() {
+      const img = document.getElementById("stageImage");
+      document.getElementById("magnifierLens").style.backgroundImage = `url('${img.src}')`;
+    }
+
+    function updateLensPosition(clientX, clientY) {
+      if (!lensActive) return;
+      const img = document.getElementById("stageImage");
+      const lens = document.getElementById("magnifierLens");
+      const rect = img.getBoundingClientRect();
+
+      if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+        lens.classList.add("active");
+        lens.style.left = `${clientX}px`;
+        lens.style.top = `${clientY}px`;
+        const zoom = 2.15;
+        const bgW = rect.width * zoom;
+        const bgH = rect.height * zoom;
+        lens.style.backgroundSize = `${bgW}px ${bgH}px`;
+        const posX = -((clientX - rect.left) * zoom - 78);
+        const posY = -((clientY - rect.top) * zoom - 78);
+        lens.style.backgroundPosition = `${posX}px ${posY}px`;
+      } else {
+        lens.classList.remove("active");
+      }
+    }
+
+    document.addEventListener("mousemove", e => updateLensPosition(e.clientX, e.clientY));
+    document.addEventListener("touchmove", e => {
+      if (e.touches && e.touches[0]) {
+        updateLensPosition(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    /* Small Floating Icons Expandable Details */
+    function openInfoPanel(tab) {
+      const panel = document.getElementById("infoDrawerPanel");
+      const titleEl = document.getElementById("infoPanelTitle");
+      const tabs = ["verify", "policy", "signatures", "robot"];
+
+      if (activeInfoTab === tab && panel.classList.contains("open")) {
+        closeInfoPanel();
+        return;
       }
 
-      voiceBtn.innerHTML = `<span class="swim-icon">🔊</span> جاري الترحيب...`;
-      const audio = new Audio(m.audioFile);
-      currentAudio = audio;
-      audio.onended = () => { voiceBtn.innerHTML = `<span class="swim-icon">🔊</span> استمع`; };
-      audio.onerror = () => {
-        if ("speechSynthesis" in window) {
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = "ar-SA";
-          utter.onend = () => { voiceBtn.innerHTML = `<span class="swim-icon">🔊</span> استمع`; };
-          utter.onerror = () => { voiceBtn.innerHTML = `<span class="swim-icon">🔊</span> استمع`; };
-          window.speechSynthesis.speak(utter);
-        } else {
-          voiceBtn.innerHTML = `<span class="swim-icon">🔊</span> استمع`;
-        }
+      activeInfoTab = tab;
+      panel.classList.add("open");
+
+      tabs.forEach(t => {
+        document.getElementById(`content-${t}`).style.display = t === tab ? "block" : "none";
+      });
+
+      const titles = {
+        verify: "🛡️ توثيق المتجر",
+        policy: "🔄 سياسة الاسترجاع",
+        signatures: "✍️ توقيع الزوار",
+        robot: "🤖 الروبوت المساعد"
       };
-      audio.play().catch(() => audio.onerror());
+      titleEl.textContent = titles[tab] || "التفاصيل";
     }
 
-    function scrollToVerification() {
-      document.getElementById("verificationSection")?.scrollIntoView({ behavior: "smooth" });
+    function closeInfoPanel() {
+      document.getElementById("infoDrawerPanel").classList.remove("open");
+      activeInfoTab = null;
     }
 
-    function focusHost() {
-      document.getElementById("hostSection")?.scrollIntoView({ behavior: "smooth" });
-      speakHostMessage();
+    function askRobot(topic) {
+      const reply = document.getElementById("robotReply");
+      if (topic === "specs") {
+        reply.textContent = "التيشيرت بقَصّة بوكسي فيت (Boxy Fit) وخامة قطن 100% مختارة بعناية للاستخدام اليومي الفاخر.";
+      } else if (topic === "nfc") {
+        reply.textContent = "شريحة NFC مدمجة عند حافة السدو السفلية لتسهيل التحقق وتوثيق الملكية السحابي بلمسة جوال.";
+      } else if (topic === "price") {
+        reply.textContent = "السعر 199 ر.س للقطعة، والمقاسات المتوفرة هي S، M، L، XL.";
+      }
     }
 
     function addVisitorSignature(e) {
@@ -1553,7 +1273,7 @@
 
       nameInput.value = "";
       noteInput.value = "";
-      showToast("تم تسجيل توقيعك في عِزوة");
+      showToast("تم تسجيل توقيعك");
     }
 
     function escapeHtml(str) {
@@ -1581,7 +1301,6 @@
 
     function updateCartUI() {
       document.getElementById("cartCount").textContent = cart.length;
-      document.getElementById("dockCartCount").textContent = cart.length;
       const container = document.getElementById("cartItemsContainer");
       const totalEl = document.getElementById("cartTotal");
 
@@ -1643,10 +1362,8 @@
       setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
-    window.addEventListener("load", () => {
-      renderModel();
-      updateCartUI();
-    });
+    renderModel();
+    updateCartUI();
   </script>
 </body>
 </html>
