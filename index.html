@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عِـزوة | EZWA — الشاشة الهولوجرامية</title>
+  <title>عِـزوة | EZWA — المتجر الرسمي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-space: transparent;
-      --bg-panel: rgba(12, 10, 8, 0.72);
+      --bg-void: #040406;
+      --bg-panel: rgba(13, 11, 8, 0.78);
       --sand: #c8ad85;
       --sand-light: #e5d2b3;
       --sand-soft: rgba(200, 173, 133, 0.16);
       --sand-border: rgba(200, 173, 133, 0.36);
       --gold: #c9a24b;
       --gold-light: #e5c675;
-      --gold-soft: rgba(201, 162, 75, 0.15);
-      --gold-border: rgba(201, 162, 75, 0.38);
+      --gold-soft: rgba(201, 162, 75, 0.16);
+      --gold-border: rgba(201, 162, 75, 0.4);
       --text-main: #f5f2ec;
       --text-muted: #b5aa99;
     }
@@ -31,7 +31,7 @@
     }
 
     html, body {
-      background-color: #040406;
+      background-color: var(--bg-void);
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
       min-height: 100vh;
@@ -40,32 +40,34 @@
       overflow-x: hidden;
     }
 
-    /* Transparent Space Starfield Layer */
+    /* Transparent Space & Subtle Grid Layer */
     .space-backdrop {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 22%, rgba(200, 173, 133, 0.08), transparent 46%),
-        radial-gradient(circle at 20% 75%, rgba(201, 162, 75, 0.05), transparent 48%),
+        radial-gradient(circle at 50% 18%, rgba(201, 162, 75, 0.09), transparent 46%),
+        radial-gradient(circle at 50% 72%, rgba(200, 173, 133, 0.07), transparent 52%),
+        linear-gradient(rgba(200, 173, 133, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 173, 133, 0.025) 1px, transparent 1px),
         radial-gradient(1.2px 1.2px at 14% 22%, rgba(229, 210, 179, 0.45), transparent),
         radial-gradient(1px 1px at 82% 18%, rgba(229, 210, 179, 0.35), transparent),
         radial-gradient(1.3px 1.3px at 68% 64%, rgba(201, 162, 75, 0.4), transparent),
-        radial-gradient(1px 1px at 28% 84%, rgba(229, 210, 179, 0.3), transparent),
-        radial-gradient(1.2px 1.2px at 90% 78%, rgba(200, 173, 133, 0.35), transparent),
+        radial-gradient(1px 1px at 26% 84%, rgba(229, 210, 179, 0.3), transparent),
         transparent;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Floating Icons in Space */
+    /* Swimming Icons in Space */
     .swim-icon {
       display: inline-block;
-      animation: swimSpace 4.4s ease-in-out infinite;
+      animation: swimSpace 4.6s ease-in-out infinite;
     }
 
     .swim-icon:nth-child(even) {
-      animation-delay: -1.8s;
-      animation-duration: 5.2s;
+      animation-delay: -1.9s;
+      animation-duration: 5.4s;
     }
 
     @keyframes swimSpace {
@@ -75,19 +77,19 @@
       100% { transform: translate(0px, 0px) rotate(0deg); }
     }
 
-    /* Top Bar */
+    /* Top Pill Header */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 30;
       padding: 12px 16px 6px;
-      background: linear-gradient(180deg, rgba(4, 4, 6, 0.85) 70%, transparent);
+      background: linear-gradient(180deg, rgba(4, 4, 6, 0.88) 72%, transparent);
     }
 
     .top-nav-pill {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      background: rgba(14, 12, 9, 0.72);
+      background: rgba(14, 12, 9, 0.78);
       border: 1px solid var(--gold-border);
       border-radius: 999px;
       padding: 8px 16px;
@@ -96,13 +98,13 @@
       justify-content: space-between;
       gap: 10px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .status-dot {
@@ -114,7 +116,7 @@
     }
 
     .brand-ar {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--gold-light);
       line-height: 1;
@@ -122,7 +124,7 @@
 
     .brand-en {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 2px;
       color: var(--sand-light);
@@ -132,24 +134,27 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .official-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .nav-chip-btn {
       background: var(--sand-soft);
       border: 1px solid var(--sand-border);
       color: var(--sand-light);
       padding: 4px 12px;
       border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
       font-size: 0.76rem;
       font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
     }
 
     .cart-pill-btn {
-      background: linear-gradient(135deg, rgba(201, 162, 75, 0.24), rgba(200, 173, 133, 0.16));
+      background: linear-gradient(135deg, rgba(201, 162, 75, 0.25), rgba(200, 173, 133, 0.16));
       border: 1px solid var(--gold-border);
       color: var(--gold-light);
       padding: 5px 13px;
@@ -183,21 +188,69 @@
       z-index: 1;
       flex: 1;
       width: 100%;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 12px 16px 32px;
+      padding: 10px 16px 86px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      background: transparent;
+      gap: 16px;
     }
 
-    /* Host Strip */
+    /* Hero Emblem & Brand Identity */
+    .hero-emblem-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 12px 4px;
+      gap: 8px;
+    }
+
+    .emblem-ring {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 162, 75, 0.16), rgba(10, 9, 7, 0.72) 72%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 0 28px rgba(201, 162, 75, 0.24), inset 0 0 18px rgba(200, 173, 133, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: swimSpace 5s ease-in-out infinite;
+    }
+
+    .emblem-ring img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(201, 162, 75, 0.35));
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title span {
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* Concierge Host Strip */
     .host-bar {
       background: var(--bg-panel);
       border: 1px solid var(--sand-border);
-      border-radius: 16px;
-      padding: 11px 15px;
+      border-radius: 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -205,8 +258,8 @@
     }
 
     .host-orb {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, var(--sand-light), #6b5638 72%, #120e08);
@@ -216,7 +269,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--gold-light);
       animation: swimSpace 4.8s ease-in-out infinite;
     }
@@ -231,10 +284,11 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 2px;
+      flex-wrap: wrap;
     }
 
     .host-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--sand-light);
       font-weight: 700;
     }
@@ -250,9 +304,9 @@
       border: 1px solid var(--gold-border);
       color: var(--gold-light);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 2px 10px;
+      padding: 2px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -264,15 +318,15 @@
     }
 
     .host-message {
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      line-height: 1.55;
       color: var(--text-main);
     }
 
-    /* Main Screen Frame */
+    /* Main Screen Shell */
     .screen-shell {
       position: relative;
-      background: rgba(12, 10, 8, 0.65);
+      background: rgba(12, 10, 8, 0.68);
       border: 1px solid var(--sand-border);
       border-radius: 24px;
       padding: 16px;
@@ -373,7 +427,6 @@
       }
     }
 
-    /* Central Scanner Line */
     .scan-laser-line {
       position: absolute;
       left: 50%;
@@ -420,15 +473,14 @@
       50% { transform: scale(1.14) translateY(-6px); }
     }
 
-    /* Magnifier Lens Loupe */
     .magnifier-lens {
       position: fixed;
-      width: 150px;
-      height: 150px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
       border: 2px solid var(--gold-light);
       box-shadow: 0 0 24px rgba(201, 162, 75, 0.55), inset 0 0 18px rgba(200, 173, 133, 0.25);
-      background-color: rgba(8, 7, 5, 0.94);
+      background-color: rgba(8, 7, 5, 0.95);
       background-repeat: no-repeat;
       pointer-events: none;
       z-index: 45;
@@ -651,10 +703,10 @@
       cursor: pointer;
     }
 
-    /* Policy & Official Verification Cards */
+    /* Official Verification & Return Policy Grid */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
     }
 
@@ -690,7 +742,67 @@
       line-height: 1.65;
     }
 
-    /* Visitor Signature Section */
+    .verify-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .qr-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      background: #f5f2ec;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .qr-cell {
+      background: #090806;
+      border-radius: 1px;
+    }
+
+    .qr-cell.empty {
+      background: transparent;
+    }
+
+    .verify-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+    }
+
+    .verify-code {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--sand-light);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .verify-btn {
+      align-self: flex-start;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #090b10;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Visitor Signatures */
     .sig-form {
       display: flex;
       flex-direction: column;
@@ -746,6 +858,40 @@
       color: var(--gold-light);
       display: block;
       margin-bottom: 2px;
+    }
+
+    /* Floating Bottom Quick Bar */
+    .floating-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 35;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .dock-btn {
+      pointer-events: auto;
+      background: rgba(14, 12, 9, 0.88);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      backdrop-filter: blur(10px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      animation: swimSpace 5s ease-in-out infinite;
     }
 
     /* Cart Drawer */
@@ -862,7 +1008,7 @@
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #14100b;
@@ -886,7 +1032,7 @@
   <div class="space-backdrop"></div>
   <div class="magnifier-lens" id="magnifierLens"></div>
 
-  <!-- Top Bar -->
+  <!-- Top Pill Bar -->
   <header class="top-header">
     <div class="top-nav-pill">
       <div class="brand-group">
@@ -896,10 +1042,10 @@
       </div>
 
       <div class="nav-actions">
-        <span class="official-chip">
+        <button class="nav-chip-btn" onclick="scrollToVerification()">
           <span class="swim-icon">🛡️</span>
           <span>توثيق المتجر الرسمي</span>
-        </span>
+        </button>
         <button class="cart-pill-btn" onclick="openCart()">
           <span class="swim-icon">🛍️</span>
           <span>السلة</span>
@@ -910,8 +1056,19 @@
   </header>
 
   <main>
+    <!-- Hero Emblem -->
+    <section class="hero-emblem-section">
+      <div class="emblem-ring">
+        <img src="ezwa-emblem.png" alt="شعار عِزوة" onerror="this.style.display='none'" />
+      </div>
+      <h1 class="hero-title">عِـزوة — <span>EZWA</span></h1>
+      <p class="hero-sub">
+        تيشيرت بوكسي فيت قطن 100% بهوية قصر المصمك وحافة سدو سفلية مدمجة بشريحة NFC • السعر 199 ر.س • المقاسات S, M, L, XL
+      </p>
+    </section>
+
     <!-- Concierge Host -->
-    <section class="host-bar">
+    <section class="host-bar" id="hostSection">
       <div class="host-orb">عِزوة</div>
       <div class="host-content">
         <div class="host-top">
@@ -989,11 +1146,11 @@
       <div class="screen-panel" id="panel-details">
         <div class="details-box">
           <div class="details-header">
-            <h1 class="details-title" id="productTitle">تيشيرت قصر المصمك — أسود</h1>
+            <h2 class="details-title" id="productTitle">تيشيرت قصر المصمك — أسود</h2>
             <span class="details-price"><span id="productPrice">199</span> ر.س</span>
           </div>
           <p class="details-desc" id="productDesc">
-            تيشيرت بوكسي فيت بقماش قطن 100% فاخر، شعار EZWA مطبوع على الصدر مع طبعة هندسية ذهبية لقصر المصمك في الخلف وحافة سدو سفلية تحمل شريحة NFC.
+            تيشيرت بوكسي فيت بقماش قطن 100% فاخر، شعار EZWA مطبوع على الصدر وطبعة هندسية لقصر المصمك في الخلف وحافة سدو سفلية تحمل شريحة NFC.
           </p>
           <div class="specs-grid">
             <div class="spec-pill"><span class="spec-dot"></span>قَصّة بوكسي فيت (Boxy Fit)</div>
@@ -1023,15 +1180,26 @@
     </section>
 
     <!-- Official Verification & Return Policy -->
-    <section class="info-grid">
+    <section class="info-grid" id="verificationSection">
       <div class="glass-card">
         <div class="card-heading">
           <span class="swim-icon">🛡️</span>
           <span>توثيق المتجر الرسمي</span>
         </div>
-        <p class="card-text">
-          متجر <strong>عِـزوة | EZWA</strong> هو المنصة الرسمية المعتمدة لإصدارات التيشيرتات البوكسي فيت قطن 100% المزودة بالسدو السفلي وشريحة NFC، وتخضع كل قطعة لفحص الجودة قبل الشحن لضمان مطابقتها للمواصفات المعتمدة.
-        </p>
+        <div class="verify-row">
+          <div class="qr-box" aria-hidden="true">
+            <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span>
+            <span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span>
+            <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+            <span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span>
+            <span class="qr-cell"></span><span class="qr-cell empty"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+          </div>
+          <div class="verify-meta">
+            <p class="card-text">متجر <strong>عِـزوة | EZWA</strong> معتمد ورسمي لإصدارات التيشيرتات البوكسي فيت قطن 100% المزودة بالسدو السفلي وشريحة NFC.</p>
+            <span class="verify-code">رمز التوثيق: EZWA-OFFICIAL-NFC</span>
+            <button class="verify-btn" onclick="showToast('تم التحقق: المتجر الرسمي موثق ومعتمد ✓')">التحقق من التوثيق الرسمي</button>
+          </div>
+        </div>
       </div>
 
       <div class="glass-card">
@@ -1040,7 +1208,7 @@
           <span>سياسة الاسترجاع</span>
         </div>
         <p class="card-text">
-          يمكن طلب الاستبدال أو الاسترجاع خلال <strong>3 أيام</strong> من استلام الطلب بشرط أن تكون القطعة بحالتها الأصلية، غير ملبوسة أو مغسولة، وبكامل ملحقاتها وحالة السدو وشريحة NFC سليمة.
+          يحق للعميل طلب الاستبدال أو الاسترجاع خلال <strong>3 أيام</strong> من تاريخ الاستلام، بشرط أن تكون القطعة بحالتها الأصلية وغير ملبوسة أو مغسولة، مع سلامة السدو السفلي وشريحة NFC.
         </p>
       </div>
     </section>
@@ -1068,6 +1236,18 @@
       </div>
     </section>
   </main>
+
+  <!-- Floating Bottom Quick Buttons -->
+  <div class="floating-dock">
+    <button class="dock-btn" onclick="openCart()">
+      <span class="swim-icon">🛍️</span>
+      <span>السلة (<span id="dockCartCount">0</span>)</span>
+    </button>
+    <button class="dock-btn" onclick="focusHost()">
+      <span class="swim-icon">✨</span>
+      <span>مضيف عِزوة</span>
+    </button>
+  </div>
 
   <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
@@ -1099,7 +1279,7 @@
         frontImg: "197067.png",
         backImg: "197066.png",
         audioFile: "welcome-black.mp3",
-        desc: "تيشيرت بوكسي فيت باللون الأسود الفاخر، قطن 100%، شعار EZWA مطبوع على الصدر وطبعة قصر المصمك الذهبية في الخلف مع سدو سفلي وشريحة NFC.",
+        desc: "تيشيرت بوكسي فيت باللون الأسود الفاخر، قطن 100%، شعار EZWA مطبوع على الصدر وطبعة هندسية لقصر المصمك في الخلف وحافة سدو سفلية تحمل شريحة NFC.",
         hostIntro: "حياك الله في عِزوة.. هذا إصدار قصر المصمك باللون الأسود الفاخر، قَصّة بوكسي فيت قطن 100% مع شريحة NFC في السدو السفلي."
       },
       {
@@ -1122,7 +1302,7 @@
     let currentAudio = null;
     let scanAnimFrame = null;
 
-    // Sandy Particle Scan + Central Scanner Line (Bottom to Top)
+    // Slow Sandy Particle Scan + Central Scanner Line (Bottom to Top)
     function triggerParticleScan() {
       const revealBox = document.getElementById("scanRevealBox");
       const laserLine = document.getElementById("scanLaserLine");
@@ -1147,7 +1327,7 @@
 
       const sandyPalette = ["#c8ad85", "#e5d2b3", "#c9a24b", "#b5966b", "#d6be96"];
 
-      const particles = Array.from({ length: 110 }, () => ({
+      const particles = Array.from({ length: 115 }, () => ({
         x: canvas.width * (0.22 + Math.random() * 0.56),
         yOffset: (Math.random() - 0.5) * 38,
         vx: (Math.random() - 0.5) * 1.1,
@@ -1187,7 +1367,7 @@
       scanAnimFrame = requestAnimationFrame(animateParticles);
     }
 
-    // Magnifier Lens Logic
+    // Magnifier Lens
     function toggleMagnifier() {
       lensEnabled = !lensEnabled;
       const btn = document.getElementById("lensToggleBtn");
@@ -1228,8 +1408,8 @@
         lens.style.backgroundSize = `${bgW}px ${bgH}px`;
         const relX = clientX - rect.left;
         const relY = clientY - rect.top;
-        const posX = -(relX * zoom - 75);
-        const posY = -(relY * zoom - 75);
+        const posX = -(relX * zoom - 76);
+        const posY = -(relY * zoom - 76);
         lens.style.backgroundPosition = `${posX}px ${posY}px`;
       } else {
         lens.classList.remove("active");
@@ -1351,6 +1531,15 @@
       audio.play().catch(() => audio.onerror());
     }
 
+    function scrollToVerification() {
+      document.getElementById("verificationSection")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function focusHost() {
+      document.getElementById("hostSection")?.scrollIntoView({ behavior: "smooth" });
+      speakHostMessage();
+    }
+
     function addVisitorSignature(e) {
       e.preventDefault();
       const nameInput = document.getElementById("visitorName");
@@ -1392,6 +1581,7 @@
 
     function updateCartUI() {
       document.getElementById("cartCount").textContent = cart.length;
+      document.getElementById("dockCartCount").textContent = cart.length;
       const container = document.getElementById("cartItemsContainer");
       const totalEl = document.getElementById("cartTotal");
 
