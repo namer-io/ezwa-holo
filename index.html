@@ -10,18 +10,17 @@
   <style>
     :root {
       --bg-void: #040406;
-      --bg-panel: rgba(14, 10, 13, 0.9);
-      --garment: #b8334a;
-      --garment-light: #e05a72;
-      --garment-soft: rgba(184, 51, 74, 0.16);
-      --garment-border: rgba(224, 90, 114, 0.36);
+      --bg-panel: rgba(12, 11, 9, 0.92);
+      --sand: #c8ad85;
+      --sand-light: #e5d2b3;
+      --sand-soft: rgba(200, 173, 133, 0.16);
+      --sand-border: rgba(200, 173, 133, 0.36);
       --gold: #c9a24b;
       --gold-light: #e5c675;
       --gold-soft: rgba(201, 162, 75, 0.15);
-      --gold-border: rgba(201, 162, 75, 0.36);
-      --sand: #c8ad85;
-      --text-main: #f5f2f0;
-      --text-muted: #a89ea4;
+      --gold-border: rgba(201, 162, 75, 0.38);
+      --text-main: #f5f2ec;
+      --text-muted: #ada394;
     }
 
     * {
@@ -34,8 +33,8 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 50% 25%, rgba(184, 51, 74, 0.1), transparent 48%),
-        radial-gradient(circle at 50% 82%, rgba(201, 162, 75, 0.08), transparent 52%),
+        radial-gradient(circle at 50% 25%, rgba(200, 173, 133, 0.09), transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(201, 162, 75, 0.07), transparent 52%),
         var(--bg-void);
       color: var(--text-main);
       min-height: 100vh;
@@ -54,101 +53,102 @@
       50% { transform: translateY(-5px); }
     }
 
-    /* Header */
-    header {
+    /* Top Bar / Header like reference store */
+    .top-header {
       position: sticky;
       top: 0;
       z-index: 30;
+      padding: 12px 16px 6px;
+      background: linear-gradient(180deg, rgba(4, 4, 6, 0.95) 75%, rgba(4, 4, 6, 0));
+    }
+
+    .top-nav-pill {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: rgba(14, 12, 9, 0.92);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      padding: 12px 20px;
-      background: rgba(5, 4, 6, 0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--garment-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    .brand-wrap {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sand-light);
+      box-shadow: 0 0 8px var(--sand);
     }
 
     .brand-ar {
-      font-size: 1.45rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--gold-light);
+      line-height: 1;
     }
 
     .brand-en {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--garment-light);
+      letter-spacing: 2px;
+      color: var(--sand-light);
     }
 
-    .official-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, rgba(184, 51, 74, 0.22), rgba(201, 162, 75, 0.18));
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .header-actions {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .btn-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--garment-border);
-      color: var(--text-main);
-      padding: 6px 13px;
+    .official-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
+      color: var(--sand-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cart-pill-btn {
+      background: linear-gradient(135deg, rgba(201, 162, 75, 0.24), rgba(200, 173, 133, 0.16));
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      padding: 5px 13px;
       border-radius: 999px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-pill:hover {
-      border-color: var(--garment-light);
-      background: var(--garment-soft);
-    }
-
-    .cart-btn {
-      border-color: var(--gold-border);
-      color: var(--gold-light);
+      white-space: nowrap;
     }
 
     .cart-badge {
       background: var(--gold);
       color: #090b10;
       font-weight: 800;
-      font-size: 0.74rem;
-      min-width: 19px;
-      height: 19px;
+      font-size: 0.72rem;
+      min-width: 18px;
+      height: 18px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -163,7 +163,7 @@
       width: 100%;
       max-width: 1020px;
       margin: 0 auto;
-      padding: 14px 16px 28px;
+      padding: 12px 16px 28px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -172,7 +172,7 @@
     /* Host Strip */
     .host-bar {
       background: var(--bg-panel);
-      border: 1px solid var(--garment-border);
+      border: 1px solid var(--sand-border);
       border-radius: 16px;
       padding: 11px 15px;
       display: flex;
@@ -185,9 +185,9 @@
       height: 42px;
       flex-shrink: 0;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--garment-light), #4a121d 70%, #090608);
+      background: radial-gradient(circle at 35% 35%, var(--sand-light), #6b5638 72%, #120e08);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 16px rgba(184, 51, 74, 0.45);
+      box-shadow: 0 0 16px rgba(200, 173, 133, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -211,7 +211,7 @@
 
     .host-label {
       font-size: 0.78rem;
-      color: var(--garment-light);
+      color: var(--sand-light);
       font-weight: 700;
     }
 
@@ -248,11 +248,11 @@
     /* Main Screen Frame */
     .screen-shell {
       position: relative;
-      background: linear-gradient(180deg, rgba(16, 10, 14, 0.9), rgba(6, 5, 8, 0.97));
-      border: 1px solid var(--garment-border);
+      background: linear-gradient(180deg, rgba(16, 14, 10, 0.92), rgba(6, 5, 4, 0.97));
+      border: 1px solid var(--sand-border);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(184, 51, 74, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(200, 173, 133, 0.06);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -280,10 +280,10 @@
     }
 
     .mode-btn.active {
-      background: linear-gradient(135deg, rgba(184, 51, 74, 0.28), rgba(201, 162, 75, 0.22));
-      border-color: var(--garment-light);
+      background: linear-gradient(135deg, rgba(200, 173, 133, 0.25), rgba(201, 162, 75, 0.2));
+      border-color: var(--sand-light);
       color: #fff;
-      box-shadow: 0 0 16px rgba(184, 51, 74, 0.25);
+      box-shadow: 0 0 16px rgba(200, 173, 133, 0.22);
     }
 
     .screen-panel {
@@ -299,7 +299,7 @@
       display: flex;
     }
 
-    /* 1. Slow Earthy Particle Scan + Center Scanner Line */
+    /* 1. Slow Sandy Particle Scan + Center Scanner Line */
     .holo-viewport {
       position: relative;
       width: 100%;
@@ -334,10 +334,10 @@
     @keyframes particleRevealUpSlow {
       0% {
         clip-path: inset(100% 0 0 0);
-        filter: brightness(1.45) sepia(0.22) drop-shadow(0 0 14px rgba(201, 162, 75, 0.65));
+        filter: brightness(1.45) sepia(0.25) drop-shadow(0 0 14px rgba(200, 173, 133, 0.65));
       }
       75% {
-        filter: brightness(1.15) sepia(0.08) drop-shadow(0 0 8px rgba(184, 51, 74, 0.35));
+        filter: brightness(1.15) sepia(0.1) drop-shadow(0 0 8px rgba(201, 162, 75, 0.35));
       }
       100% {
         clip-path: inset(0% 0 0 0);
@@ -345,7 +345,6 @@
       }
     }
 
-    /* Central Scanner Line */
     .scan-laser-line {
       position: absolute;
       left: 50%;
@@ -354,8 +353,8 @@
       width: 260px;
       height: 3px;
       border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--sand), var(--gold-light), var(--garment-light), var(--gold-light), var(--sand), transparent);
-      box-shadow: 0 0 14px var(--gold), 0 0 24px rgba(184, 51, 74, 0.65);
+      background: linear-gradient(90deg, transparent, var(--sand), var(--gold-light), var(--sand-light), var(--gold-light), var(--sand), transparent);
+      box-shadow: 0 0 14px var(--sand), 0 0 24px var(--gold);
       opacity: 0;
       pointer-events: none;
       z-index: 5;
@@ -376,7 +375,7 @@
       width: auto;
       max-width: 92%;
       object-fit: contain;
-      filter: contrast(1.08) brightness(1.04) drop-shadow(0 14px 26px rgba(184, 51, 74, 0.24));
+      filter: contrast(1.08) brightness(1.04) drop-shadow(0 14px 26px rgba(200, 173, 133, 0.22));
       -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 66%, rgba(0, 0, 0, 0.7) 80%, transparent 98%);
       mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 66%, rgba(0, 0, 0, 0.7) 80%, transparent 98%);
       animation: hoverHolo 4.2s ease-in-out infinite;
@@ -407,8 +406,8 @@
       width: 260px;
       height: 34px;
       border-radius: 50%;
-      border: 2px solid var(--garment-light);
-      box-shadow: 0 0 22px rgba(184, 51, 74, 0.55), inset 0 0 12px rgba(184, 51, 74, 0.3);
+      border: 2px solid var(--sand);
+      box-shadow: 0 0 22px rgba(200, 173, 133, 0.48), inset 0 0 12px rgba(200, 173, 133, 0.25);
     }
 
     .ring-inner {
@@ -442,8 +441,8 @@
     }
 
     .sub-btn.active {
-      background: var(--garment-soft);
-      border-color: var(--garment-light);
+      background: var(--sand-soft);
+      border-color: var(--sand-light);
       color: #fff;
     }
 
@@ -461,8 +460,8 @@
       width: 100%;
       max-height: 380px;
       border-radius: 16px;
-      border: 1px solid var(--garment-border);
-      background: #040304;
+      border: 1px solid var(--sand-border);
+      background: #040403;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
     }
 
@@ -518,8 +517,8 @@
     }
 
     .spec-pill {
-      background: rgba(184, 51, 74, 0.08);
-      border: 1px solid var(--garment-border);
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 0.84rem;
@@ -537,7 +536,7 @@
     }
 
     .verification-box {
-      background: rgba(201, 162, 75, 0.08);
+      background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       border-radius: 14px;
       padding: 12px 14px;
@@ -577,7 +576,7 @@
     }
 
     .size-btn.selected {
-      background: var(--garment-soft);
+      background: var(--sand-soft);
       border-color: var(--gold);
       color: var(--gold-light);
     }
@@ -604,9 +603,9 @@
     .btn-nav-model {
       padding: 9px 14px;
       border-radius: 12px;
-      background: var(--garment-soft);
-      border: 1px solid var(--garment-border);
-      color: var(--garment-light);
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
+      color: var(--sand-light);
       font-family: 'Cairo', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
@@ -664,19 +663,19 @@
     }
 
     .sig-input:focus {
-      border-color: var(--garment-light);
+      border-color: var(--sand-light);
     }
 
     .sig-submit {
       align-self: flex-start;
-      background: linear-gradient(135deg, var(--garment), var(--garment-light));
-      color: #fff;
+      background: linear-gradient(135deg, var(--sand), var(--gold));
+      color: #110d06;
       border: none;
       border-radius: 10px;
       padding: 8px 16px;
       font-family: 'Cairo', sans-serif;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -690,7 +689,7 @@
 
     .visitor-note {
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(201, 162, 75, 0.2);
+      border: 1px solid rgba(200, 173, 133, 0.22);
       border-radius: 10px;
       padding: 8px 11px;
       font-size: 0.82rem;
@@ -711,8 +710,8 @@
     .portal-link {
       text-decoration: none;
       color: var(--text-main);
-      background: rgba(184, 51, 74, 0.1);
-      border: 1px solid var(--garment-border);
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
       padding: 8px 13px;
       border-radius: 12px;
       font-size: 0.84rem;
@@ -724,7 +723,7 @@
     }
 
     .portal-link:hover {
-      background: rgba(184, 51, 74, 0.22);
+      background: rgba(200, 173, 133, 0.24);
       border-color: var(--gold);
     }
 
@@ -734,7 +733,7 @@
       z-index: 2;
       margin-top: auto;
       padding: 18px 16px 24px;
-      background: rgba(5, 4, 6, 0.95);
+      background: rgba(4, 4, 6, 0.95);
       border-top: 1px solid var(--gold-border);
       text-align: center;
       display: flex;
@@ -774,7 +773,7 @@
       bottom: 0;
       width: 100%;
       max-width: 380px;
-      background: #0b080a;
+      background: #0b0907;
       border-right: 1px solid var(--gold-border);
       z-index: 50;
       transform: translateX(-100%);
@@ -817,7 +816,7 @@
 
     .cart-item {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--garment-border);
+      border: 1px solid var(--sand-border);
       border-radius: 12px;
       padding: 10px;
       display: flex;
@@ -870,7 +869,7 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: #140c10;
+      background: #14100b;
       border: 1px solid var(--gold);
       color: var(--gold-light);
       padding: 9px 18px;
@@ -888,23 +887,26 @@
 </head>
 <body>
 
-  <header>
-    <div class="brand-wrap">
-      <div class="brand">
+  <!-- Top Bar -->
+  <header class="top-header">
+    <div class="top-nav-pill">
+      <div class="brand-group">
+        <span class="status-dot"></span>
         <span class="brand-ar">عِـزوة</span>
         <span class="brand-en">EZWA</span>
       </div>
-      <span class="official-badge">
-        <span class="floating-icon">🛡️</span>
-        <span>توثيق المتجر الرسمي • EZWA</span>
-      </span>
-    </div>
-    <div class="header-actions">
-      <button class="btn-pill cart-btn" onclick="openCart()">
-        <span class="floating-icon">🛍️</span>
-        <span>السلة</span>
-        <span class="cart-badge" id="cartCount">0</span>
-      </button>
+
+      <div class="nav-actions">
+        <span class="official-chip">
+          <span class="floating-icon">🛡️</span>
+          <span>توثيق المتجر الرسمي</span>
+        </span>
+        <button class="cart-pill-btn" onclick="openCart()">
+          <span class="floating-icon">🛍️</span>
+          <span>السلة</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -958,7 +960,7 @@
         <div class="sub-controls">
           <button class="sub-btn active" id="btnFront" onclick="setSide('front')">أمام</button>
           <button class="sub-btn" id="btnBack" onclick="setSide('back')">خلف (المصمك)</button>
-          <button class="sub-btn" onclick="triggerParticleScan()">↻ إعادة المسح الترابي</button>
+          <button class="sub-btn" onclick="triggerParticleScan()">↻ إعادة المسح الرملي</button>
         </div>
       </div>
 
@@ -1036,7 +1038,7 @@
           </div>
           <div class="visitor-note">
             <strong>عبدالله السبيعي</strong>
-            <span>قَصّة البوكسي مريحة واللون الغرمندي والذهبي يفتح النفس.</span>
+            <span>قَصّة البوكسي مريحة واللون الرملي والذهبي يفتح النفس.</span>
           </div>
         </div>
       </div>
@@ -1125,7 +1127,7 @@
     let cart = [];
     let currentAudio = null;
 
-    // Slower Earthy Particle Scan + Central Scanner Line (Bottom to Top)
+    // Slow Sandy Particle Scan + Central Scanner Line (Bottom to Top)
     function triggerParticleScan() {
       const revealBox = document.getElementById("scanRevealBox");
       const laserLine = document.getElementById("scanLaserLine");
@@ -1142,7 +1144,7 @@
       canvas.height = viewport.clientHeight || 415;
       const ctx = canvas.getContext("2d");
 
-      const earthyPalette = ["#c8ad85", "#b6895b", "#c9a24b", "#8d5b4c", "#d9c3a3"];
+      const sandyPalette = ["#c8ad85", "#e5d2b3", "#c9a24b", "#b5966b", "#d6be96"];
 
       const particles = Array.from({ length: 95 }, () => ({
         x: canvas.width * (0.24 + Math.random() * 0.52),
@@ -1150,7 +1152,7 @@
         vx: (Math.random() - 0.5) * 0.9,
         vy: -Math.random() * 0.9 - 0.2,
         size: Math.random() * 2.7 + 0.9,
-        color: earthyPalette[Math.floor(Math.random() * earthyPalette.length)],
+        color: sandyPalette[Math.floor(Math.random() * sandyPalette.length)],
         alpha: Math.random() * 0.78 + 0.22
       }));
 
@@ -1344,7 +1346,7 @@
             <img src="${item.img}" alt="${item.title}" />
             <div class="cart-item-info">
               <div style="font-size:0.88rem; font-weight:700;">${item.title}</div>
-              <div style="font-size:0.78rem; color:var(--garment-light);">المقاس: ${item.size}</div>
+              <div style="font-size:0.78rem; color:var(--sand-light);">المقاس: ${item.size}</div>
               <div style="color:var(--gold-light); font-weight:700; font-size:0.86rem;">${item.price} ر.س</div>
             </div>
             <button class="remove-item" onclick="removeFromCart(${idx})">حذف</button>
